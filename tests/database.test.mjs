@@ -22,3 +22,25 @@ test('database security, immutable snapshots, and assignment idempotence',async 
  await t.test('anonymous and unverified users cannot assign',async()=>{await db.exec("reset role;select set_config('request.jwt.claim.sub','',false);set role anon;");await assert.rejects(db.query('select public.assign_verse_2027()'),/permission denied/);await db.exec('reset role');await db.query('update auth.users set email_confirmed_at=null where id=$1',[admin]);await login(admin);await assert.rejects(db.query('select public.assign_verse_2027()'),/verify your email/);});
  await db.close();
 });
+
+
+test('social auth profiles accept Google and Facebook metadata',async()=>{
+ const db=new PGlite();
+ try {
+  await db.exec(`create role anon;create schema auth;create table auth.users(id uuid primary key,email text,raw_user_meta_data jsonb);create table public.profiles(id uuid primary key,first_name text not null check(length(trim(first_name)) between 1 and 80),last_name text not null check(length(trim(last_name)) between 1 and 80),email text not null,preferred_language text not null check(preferred_language in ('en','zom','my')));`);
+  await db.exec(await readFile(new URL('../supabase/migrations/202611070001_social_auth_profiles.sql',import.meta.url),'utf8'));
+  await db.exec('create trigger on_auth_user_created after insert on auth.users for each row execute function public.handle_new_user()');
+  for(const [metadata,first,last,language] of [
+   [{given_name:'Google',family_name:'Member'},'Google','Member','en'],
+   [{},'Member','—','en'],
+   [{first_name:'Email',last_name:'Member',preferred_language:'my'},'Email','Member','my'],
+   [{full_name:'Facebook Member',preferred_language:'invalid'},'Facebook Member','—','en'],
+   [{given_name:'x'.repeat(100),family_name:'  '},'x'.repeat(80),'—','en'],
+  ]) {
+   const id=crypto.randomUUID();
+   await db.query('insert into auth.users values($1,$2,$3)',[id,'member@example.com',JSON.stringify(metadata)]);
+   const {rows:[profile]}=await db.query('select * from public.profiles where id=$1',[id]);
+   assert.equal(profile.first_name,first);assert.equal(profile.last_name,last);assert.equal(profile.preferred_language,language);
+  }
+ } finally {await db.close()}
+});
