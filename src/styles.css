@@ -124,7 +124,7 @@
 .portrait-card .card-inner{z-index:2}
 
 /* Share format picker and compact export layouts. */
-.verse-share-dialog{width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 32px);overflow:auto;padding:24px;border:1px solid #dfd6c7;border-radius:20px;background:#fffaf3;color:var(--navy);box-shadow:0 20px 80px #0003}
+.verse-share-dialog{position:fixed;inset:0;margin:auto;width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 32px);overflow:auto;padding:24px;border:1px solid #dfd6c7;border-radius:20px;background:#fffaf3;color:var(--navy);box-shadow:0 20px 80px #0003}
 .verse-share-dialog::backdrop{background:#0f1f2e99}
 .share-dialog-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .share-dialog-heading h2{font-size:30px}

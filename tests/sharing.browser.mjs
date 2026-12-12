@@ -44,7 +44,12 @@ try{
   await dialog.waitFor();
   for(const format of ['story','feed','square']){
    await dialog.locator(`input[value="${format}"]`).check();
-   const send=dialog.getByRole('button',{name:'Share image',exact:true});await send.waitFor();await send.click();
+   const send=dialog.getByRole('button',{name:'Share image',exact:true});await send.waitFor();
+   assert(await dialog.evaluate(element=>{
+    const rect=element.getBoundingClientRect();
+    return Math.abs(rect.left+rect.width/2-innerWidth/2)<2 && Math.abs(rect.top+rect.height/2-innerHeight/2)<2 && rect.top>=0 && rect.bottom<=innerHeight;
+   }),'Share popup must be centered within the viewport');
+   await send.click();
    await dialog.getByRole('status').filter({hasText:'Your card is ready to share.'}).waitFor();
    assert.match(await page.evaluate(()=>window.shared.at(-1)),new RegExp('-en-'+format+'\\.png$'));
   }
