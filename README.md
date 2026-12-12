@@ -44,7 +44,7 @@ Different members may receive the same verse. Exclusive distribution is not enab
 
 Run `npm run build` and deploy `dist/` as a static SPA. Configure your host to serve `/index.html` for client-side routes such as `/login` and `/my-verse`. On Cloudflare Workers Static Assets, use `assets.not_found_handling: "single-page-application"` with `assets.directory: "./dist"`. The Supabase URL and public key must be supplied **at build time**; setting them only after the static bundle has built will not connect the app.
 
-The card uses `html-to-image` at 3× resolution and waits for fonts. Native Web Share shares an image where supported; the fallback copies scripture and a public home link. Printing isolates the verse card. Test Burmese line wrapping with the actual approved catalog, especially long verses. Font families have system fallbacks; production can self-host licensed Google Fonts if desired.
+Shared and downloaded cards use a separate 9:16 portrait layout exported by `html-to-image` at 1080 × 1920 pixels. The exporter waits for fonts and measures the full text, reducing the title and verse font sizes together until all content fits. The onscreen card and print layout keep their existing design. Native Web Share shares an image where supported; the fallback copies scripture and a public home link. Printing isolates the verse card. Test Burmese line wrapping with the actual approved catalog, especially long verses. Font families have system fallbacks; production can self-host licensed Google Fonts if desired.
 
 ## Verification
 
@@ -75,3 +75,5 @@ Google Cloud’s OAuth redirect URI remains the Supabase callback shown in the p
 Session readiness is independent of profile loading. Profiles load in a separate effect with cancellation and a 15-second request timeout; a delayed profile cannot hold the protected pages on “Preparing your space…”. Build and redeploy `dist/` after changing source; rebuilding locally does not update Cloudflare.
 
 To verify OAuth loading locally, start Vite on port 5175 and run `node tests/oauth.browser.mjs`. It uses a fake session and simulated callback, stalls profile responses, and checks navigation and callback errors. It does not perform a real Google account login.
+
+For portrait export verification, start Vite on port 5175 and run `node tests/portrait-export.browser.mjs`. It checks all 426 imported translations at desktop and mobile widths for clipping, then renders actual PNGs for the longest verse in each language and verifies dimensions and visible image content.
