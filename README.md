@@ -6,7 +6,7 @@ Members choose English, Myanmar, or Zomi before drawing **one verse total for 20
 
 ## Member experience
 
-- The home page retains **New Year Bible Verse 2027**. Guests and members without an assignment see **Get My Verse**. Members who have drawn see their existing verse card and **Open My Verse**.
+- The home page retains **New Year Bible Verse 2027**. Guests and members without an assignment see **Get My Verse**. Members who have drawn see their existing verse card and **Share**, which opens the same format picker directly on the homepage.
 - `/my-verse` requires an explicit language selection before **Draw my verse** becomes available. No language is preselected, and opening the page or selecting a language does not draw a verse.
 - Returning visits, refreshes, repeated submissions, and requests for a different language return the existing assignment. There is no regenerate action or language switch for an assigned card.
 - Card actions are **Share**, **Download**, and **Print**. Separate Facebook and Instagram share buttons and the `react-share` dependency have been removed.
@@ -111,13 +111,23 @@ Existing matching records do not need reimporting to receive corrected titles. R
 
 ## Verse card, export, and sharing
 
-Cards have fixed **9:16 Instagram Story proportions**: 360 × 640 CSS pixels on screen, scaled down for narrow screens, and **1080 × 1920 pixels** for shared/downloaded PNGs. Longer content changes font sizes rather than card dimensions.
+Onscreen cards retain fixed **9:16 Instagram Story proportions**: 360 × 640 CSS pixels, scaled down for narrow screens. The main Download action exports a **1080 × 1920** PNG. Longer content changes font sizes rather than card dimensions.
+
+Share opens a format picker with a preview and these export sizes:
+
+| Format | Ratio | PNG dimensions |
+| --- | --- | --- |
+| Story (default) | 9:16 | 1080 × 1920 |
+| Portrait feed | 4:5 | 1080 × 1350 |
+| Square | 1:1 | 1080 × 1080 |
+
+Each format refits the complete headline and verse into separate sections. Feed and Square use compact spacing and crop the decorative background to fill the frame. The selected image can be shared or downloaded from the picker; the member’s assignment and onscreen card stay the same.
 
 The headline and verse have separate reserved sections, independently measured fonts, a divider, and a 12-pixel layout gap. Fitting reruns when content, width, or loaded fonts change, with room for cursive glyphs and Myanmar combining marks. The old card-top content and “A promise to carry with you” subtitle are removed.
 
 An original ivory-paper watercolor background combines abstract blue washes, olive botanical accents, mountains, and a warm sun. It is a separate decorative image layer so the full artwork survives PNG export. Cards use navy text and the existing church logo in the footer. See [the artwork prompt and provenance](docs/verse-background-prompt.md); the asset is [verse-paper-watercolor.jpg](public/assets/verse-paper-watercolor.jpg). The home page retains the supplied church and sky photography.
 
-**Share** exports the card as a PNG `File` and uses `navigator.canShare({ files })` and `navigator.share({ files })` when supported. The device/browser determines which sharing destinations appear; the app cannot force Facebook or Instagram to accept the image. A successful native share does not require a manual download first. Where file sharing is unavailable, the fallback copies the verse, reference, and public website link. **Download** saves the PNG; **Print** isolates the verse card.
+**Share** prepares the selected format as a PNG `File` before enabling **Share image**, so the native share call happens directly from the final click. It uses `navigator.canShare({ files })` and `navigator.share({ files })` when supported. The device/browser determines which sharing destinations appear; the app cannot force Facebook or Instagram to accept the image or detect which destination is selected to change its format afterward. Members choose the format before opening the device’s share menu. A successful native share does not require a manual download first. Where file sharing is unavailable, the fallback copies the verse, reference, and public website link. **Download** saves the PNG; **Print** isolates the verse card.
 
 Sharing and clipboard access require a secure context. Browser/OS support varies, so verify the actual production URL on target devices. Font families have system fallbacks; test the approved Myanmar text and loaded fonts before release.
 
@@ -194,11 +204,12 @@ node tests/independent-admin.browser.mjs
 node tests/sharing.browser.mjs
 node tests/card-layout.browser.mjs
 node tests/portrait-export.browser.mjs
+node tests/social-formats.browser.mjs
 ```
 
 The scripts use Playwright, use installed Google Chrome by default on macOS, and accept `CHROME_PATH` for another executable. Elsewhere, install Playwright Chromium if needed with `npx playwright install chromium`.
 
-OAuth/account/admin/share APIs are mocked in their regression checks; they do not perform real provider logins or publish shares. Language-choice tests cover selection rows, homepage states, double submissions, retries, and refresh/login preservation. Layout/export checks use all prepared catalog entries independently at desktop/mobile widths, with additional narrow-mobile layout checks. PNG export checks render the longest verses and verify dimensions and visible content.
+OAuth/account/admin/share APIs are mocked in their regression checks; they do not perform real provider logins or publish shares. Language-choice tests cover selection rows, homepage states, double submissions, retries, and refresh/login preservation. Layout/export checks use all prepared catalog entries independently at desktop/mobile widths, with additional narrow-mobile layout checks. PNG export checks render the longest verses and verify dimensions and visible content. The social-format regression fits all 463 records in Story, Feed, and Square and renders nine actual PNGs across the three languages and formats. Sharing checks cover format choices, filenames, image downloads, export retries, native sharing, cancellation, and clipboard fallback.
 
 Before release, verify real signup, email confirmation, Google/Facebook login as enabled, password reset, remembered sessions, logout, all three language draws, permanent assignment behavior, member denial from administration, card downloads, printing, and native sharing on the production URL.
 

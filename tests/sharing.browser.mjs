@@ -25,7 +25,7 @@ try{
  });
 
 
- await page.route('**/src/export.ts',route=>route.fulfill({contentType:'application/javascript',body:`export async function exportVerseCard(element, filename) { await new Promise(r=>setTimeout(r,400)); if(window.failExport){window.failExport=false;throw Error('Image rendering failed')} return new File([element.textContent],filename,{type:'image/png'}); }`}));
+ await page.route('**/src/export.ts*',route=>route.fulfill({contentType:'application/javascript',body:`export const cardFormats={story:{label:'Story',ratio:'9:16',outputWidth:1080,outputHeight:1920},feed:{label:'Portrait feed',ratio:'4:5',outputWidth:1080,outputHeight:1350},square:{label:'Square',ratio:'1:1',outputWidth:1080,outputHeight:1080}};export async function exportVerseCard(element, filename) { await new Promise(r=>setTimeout(r,400)); if(window.failExport){throw Error('Image rendering failed')} return new File([element.textContent],filename,{type:'image/png'}); }`}));
 
  for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
   await page.setViewportSize(viewport);await page.goto('http://127.0.0.1:5175/my-verse');
@@ -39,14 +39,24 @@ try{
    Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>true});
    Object.defineProperty(navigator,'share',{configurable:true,value:async data=>{window.shared.push(data.files[0].name)}});
   });
-  await share.click();await page.getByRole('status').filter({hasText:'Your card is ready to share.'}).waitFor();
-  assert.match(await page.evaluate(()=>window.shared[0]),/-en.png$/);
+  await share.click();
+  const dialog=page.getByRole('dialog',{name:'Share your verse'});
+  await dialog.waitFor();
+  for(const format of ['story','feed','square']){
+   await dialog.locator(`input[value="${format}"]`).check();
+   const send=dialog.getByRole('button',{name:'Share image',exact:true});await send.waitFor();await send.click();
+   await dialog.getByRole('status').filter({hasText:'Your card is ready to share.'}).waitFor();
+   assert.match(await page.evaluate(()=>window.shared.at(-1)),new RegExp('-en-'+format+'\\.png$'));
+  }
+  const formattedDownload=page.waitForEvent('download');await dialog.getByRole('button',{name:'Download image'}).click();assert.match((await formattedDownload).suggestedFilename(),/-square.png$/);
+  await dialog.getByRole('button',{name:'Close sharing'}).click();
   await page.evaluate(()=>{
    Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>false});
    Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.copied=text}}});
   });
-  await share.click();await page.getByRole('status').filter({hasText:'Verse and website link copied.'}).waitFor();
+  await share.click();await dialog.getByRole('button',{name:'Copy verse & link'}).click();await dialog.getByRole('status').filter({hasText:'Verse and website link copied.'}).waitFor();
   assert((await page.evaluate(()=>window.copied)).includes(records[0].en_text));
+  await dialog.getByRole('button',{name:'Close sharing'}).click();
   const download=page.waitForEvent('download');await page.getByRole('button',{name:'Download',exact:true}).click();assert.match((await download).suggestedFilename(),/-en.png$/);
   await page.evaluate(()=>{window.printed=false;window.print=()=>{window.printed=true}});
   await page.getByRole('button',{name:'Print verse card'}).click();assert(await page.evaluate(()=>window.printed));
@@ -54,10 +64,18 @@ try{
    Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>true});
    Object.defineProperty(navigator,'share',{configurable:true,value:async()=>{throw new DOMException('cancel','AbortError')}});
   });
-  await share.click();await page.waitForFunction(()=>!document.querySelector('.card-actions button').disabled);
-  assert.equal(await page.getByRole('status').count(),0);
+  await share.click();await dialog.getByRole('button',{name:'Share image',exact:true}).click();
+  await page.waitForFunction(()=>!document.querySelector('.share-dialog-actions button').disabled);
+  assert.equal(await dialog.getByRole('status').count(),0);
+  await page.keyboard.press('Escape');await dialog.waitFor({state:'detached'});
+  await page.evaluate(()=>{window.failExport=true});
+  await share.click();await dialog.getByRole('alert').filter({hasText:'Image rendering failed'}).waitFor();
+  await page.evaluate(()=>{window.failExport=false});
+  await dialog.getByRole('button',{name:'Try again'}).click();
+  await dialog.getByRole('button',{name:'Share image',exact:true}).waitFor();
+  await dialog.getByRole('button',{name:'Close sharing'}).click();
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  }
- assert.deepEqual(errors,[]);console.log('PASS: original Share/Download/Print controls; native image sharing; clipboard fallback; PNG download; print; cancellation; desktop/mobile.');
+ assert.deepEqual(errors,[]);console.log('PASS: Share/Download/Print controls; three format choices and filenames; export retry; native image sharing; clipboard fallback; PNG download; print; cancellation; desktop/mobile.');
 
 }finally{await browser.close()}

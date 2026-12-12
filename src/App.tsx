@@ -48,6 +48,7 @@ import {
   type Language,
 } from "./lib";
 import { BibleVerseCard } from "./components/VerseCard";
+import { ShareVerseDialog } from "./components/ShareVerseDialog";
 function LanguageSelector({ large = false }: { large?: boolean }) {
   const { language, setLanguage } = useAuth();
   const [error, setError] = useState("");
@@ -183,8 +184,11 @@ function Footer() {
 function Home() {
   const { user, loading, language } = useAuth();
   const userId = user?.id;
+  const card = useRef<HTMLDivElement>(null);
+  const [shareOpen, setShareOpen] = useState(false);
   const [result, setResult] = useState<{ userId: string; assignment: Assignment | null; failed: boolean } | null>(null);
   useEffect(() => {
+    setShareOpen(false);
     if (!userId || !supabase) return;
     let live = true;
     const controller = new AbortController();
@@ -202,6 +206,7 @@ function Home() {
   const assignment = memberResult?.assignment ?? null;
   const checkingVerse = loading || (!!userId && !memberResult);
   const assignedLanguage = normalizeLanguage(assignment?.language_code) || language;
+  const translation = getTranslation(assignment, assignedLanguage);
   return (
     <>
       <section className="hero">
@@ -224,9 +229,13 @@ function Home() {
                 ? "Your verse for 2027 is here. Carry His promise with you throughout the year."
                 : "Let God’s Word be your daily encouragement in 2027. Receive your own Bible verse and carry His promises throughout the year."}
             </p>
-            {checkingVerse ? <p className="home-verse-loading" role="status">Loading your verse…</p> : (
+            {checkingVerse ? <p className="home-verse-loading" role="status">Loading your verse…</p> : assignment ? (
+              <button className="button" disabled={!translation} onClick={() => setShareOpen(true)}>
+                Share <Share2 size={18} />
+              </button>
+            ) : (
               <Link className="button" to={user ? "/my-verse" : "/login"}>
-                {assignment ? "Open My Verse" : memberResult?.failed ? "My Verse" : "Get My Verse"} <ArrowRight size={18} />
+                {memberResult?.failed ? "My Verse" : "Get My Verse"} <ArrowRight size={18} />
               </Link>
             )}
             <div className="hero-note">
@@ -236,7 +245,7 @@ function Home() {
           </div>
           {assignment && (
             <section className="home-assigned-verse" aria-label="Your 2027 verse">
-              <BibleVerseCard assignment={assignment} language={assignedLanguage} />
+              <BibleVerseCard ref={card} assignment={assignment} language={assignedLanguage} />
               <p><LockKeyhole size={13} /> {languages.find((l) => l.code === assignedLanguage)?.label} · Your verse for 2027</p>
             </section>
           )}
@@ -249,6 +258,10 @@ function Home() {
           FULL GOSPEL ASSEMBLY INTERNATIONAL MINISTRIES
         </span>
       </section>
+      {shareOpen && assignment && translation && <ShareVerseDialog card={card}
+        filename={`FGAIM-2027-${assignment.verse_id}-${assignedLanguage}`}
+        text={`${translation.full_text}\n— ${translation.reference || assignment.reference_snapshot}\nFGAIM · 2027\n${location.origin}`}
+        onClose={() => setShareOpen(false)} />}
     </>
   );
 }
@@ -594,6 +607,7 @@ function ProtectedRoute({ children }: { children: ReactNode }) {
 function MyVerse() {
   const { language: preferredLanguage, profile } = useAuth();
   const [chosenLanguage, setChosenLanguage] = useState<Language | null>(null);
+  const [shareOpen, setShareOpen] = useState(false);
   const [assignment, setAssignment] = useState<Assignment | null>(null),
     [busy, setBusy] = useState(true),
     [error, setError] = useState(""),
@@ -652,26 +666,13 @@ function MyVerse() {
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 2000);
   }
-  async function act(share = false) {
+  async function act() {
     setExporting(true);
     setAction("");
     try {
       const file = await imageFile();
-      if (share && navigator.share && navigator.canShare?.({ files: [file] })) {
-        await navigator.share({
-          files: [file],
-          title: "My Bible Verse for 2027",
-        });
-        setAction("Your card is ready to share.");
-      } else if (share) {
-        await navigator.clipboard.writeText(
-          `${translation!.full_text}\n— ${translation!.reference || assignment!.reference_snapshot}\nFGAIM · 2027\n${location.origin}`,
-        );
-        setAction("Verse and website link copied. You can also download the card.");
-      } else {
-        downloadCard(file);
-        setAction("Your verse card has been downloaded.");
-      }
+      downloadCard(file);
+      setAction("Your verse card has been downloaded.");
     } catch (e) {
       if (!(e instanceof DOMException && e.name === "AbortError"))
         setAction(errorMessage(e));
@@ -724,7 +725,7 @@ function MyVerse() {
                 <button
                   className="button"
                   disabled={exporting || !translation}
-                  onClick={() => void act(true)}
+                  onClick={() => { setAction(""); setShareOpen(true); }}
                 >
                   <Share2 size={17} /> Share
                 </button>
@@ -745,6 +746,10 @@ function MyVerse() {
                 </button>
               </div>
               {action && <Notice>{action}</Notice>}
+              {shareOpen && <ShareVerseDialog card={card}
+                filename={`FGAIM-2027-${assignment.verse_id}-${language}`}
+                text={`${translation!.full_text}\n— ${translation!.reference || assignment.reference_snapshot}\nFGAIM · 2027\n${location.origin}`}
+                onClose={() => setShareOpen(false)} />}
             </>
         ) : (
           <form className="language-choice" onSubmit={(event) => { event.preventDefault(); void draw(); }}>

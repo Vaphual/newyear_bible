@@ -77,7 +77,21 @@ try{
    }),'Assigned-verse label must not overlap the homepage caption');
 
    await page.screenshot({path:`/tmp/fgaim-home-${viewport.width}-${language}.png`,fullPage:true});
-   await page.getByRole('link',{name:'Open My Verse',exact:true}).click();await page.locator('.scripture').waitFor();
+   assert.equal(await page.getByRole('link',{name:'Open My Verse',exact:true}).count(),0);
+   await page.evaluate(()=>{
+    window.sharedFile=null;
+    Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>true});
+    Object.defineProperty(navigator,'share',{configurable:true,value:async data=>{window.sharedFile=data.files[0].name}});
+   });
+   await page.locator('.hero').getByRole('button',{name:'Share',exact:true}).click();
+   const dialog=page.getByRole('dialog',{name:'Share your verse'});
+   await dialog.getByRole('button',{name:'Share image',exact:true}).click();
+   await dialog.getByRole('status').filter({hasText:'Your card is ready to share.'}).waitFor();
+   assert.equal(await page.evaluate(()=>window.sharedFile),`FGAIM-2027-${assignment.verse_id}-${language}-story.png`);
+   assert.equal(new URL(page.url()).pathname,'/','Sharing stays on the homepage');
+   assert.equal(draws,1,'Sharing must not redraw');
+   await dialog.getByRole('button',{name:'Close sharing'}).click();
+   await page.goto('http://127.0.0.1:5175/my-verse');await page.locator('.scripture').waitFor();
 
    assert.equal(await page.locator('.language-tabs').count(),0);
    assert.equal(await page.getByRole('combobox',{name:'Preferred Bible language'}).count(),0);
