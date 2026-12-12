@@ -16,6 +16,7 @@ import {
 import {
   ArrowRight,
   BookOpen,
+  Share2,
   Download,
   Printer,
   Menu,
@@ -30,10 +31,7 @@ import {
   Upload,
   LogOut,
   Globe,
-  Instagram,
-  Facebook,
 } from "lucide-react";
-import { canNativeShare, shareNative } from "react-share";
 import { exportVerseCard } from "./export";
 import Papa from "papaparse";
 import { useAuth } from "./auth";
@@ -569,16 +567,6 @@ function MyVerse() {
     [exporting, setExporting] = useState(false);
   const card = useRef<HTMLDivElement>(null);
   const translation = assignment?.translations_snapshot[language];
-  const shareDialog = useRef<HTMLDialogElement>(null);
-  const [sharePlatform, setSharePlatform] = useState<"Facebook" | "Instagram">("Facebook");
-  const [shareFile, setShareFile] = useState<File | null>(null);
-  const [shareError, setShareError] = useState("");
-  const [nativeSharing, setNativeSharing] = useState(false);
-  const [nativeFailed, setNativeFailed] = useState(false);
-  const macChrome = /Macintosh|MacIntel/.test(navigator.userAgent + navigator.platform)
-    && /Chrome\//.test(navigator.userAgent) && navigator.maxTouchPoints < 2;
-  const platformUrl = sharePlatform === "Facebook" ? "https://www.facebook.com/" : "https://www.instagram.com/";
-  const nativeAvailable = shareFile ? canNativeShare({ files: [shareFile] }) : false;
   async function load() {
     setBusy(true);
     setError("");
@@ -610,47 +598,31 @@ function MyVerse() {
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 2000);
   }
-  async function act(platform?: "Facebook" | "Instagram") {
-    if (platform) {
-      setSharePlatform(platform);
-      setShareFile(null);
-      setShareError("");
-      setNativeFailed(false);
-      shareDialog.current?.showModal();
-    }
+  async function act(share = false) {
     setExporting(true);
     setAction("");
     try {
       const file = await imageFile();
-      if (platform) {
-        setShareFile(file);
+      if (share && navigator.share && navigator.canShare?.({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: "My Bible Verse for 2027",
+        });
+        setAction("Your card is ready to share.");
+      } else if (share) {
+        await navigator.clipboard.writeText(
+          `${translation!.full_text}\n— ${translation!.reference || assignment!.reference_snapshot}\nFGAIM · 2027\n${location.origin}`,
+        );
+        setAction("Verse and website link copied. You can also download the card.");
       } else {
         downloadCard(file);
         setAction("Your verse card has been downloaded.");
       }
     } catch (e) {
-      if (platform) setShareError(errorMessage(e));
-      else setAction(errorMessage(e));
+      if (!(e instanceof DOMException && e.name === "AbortError"))
+        setAction(errorMessage(e));
     } finally {
       setExporting(false);
-    }
-  }
-  async function sharePreparedImage() {
-    if (!shareFile) return;
-    setNativeSharing(true);
-    setShareError("");
-    try {
-      // The image is ready: invoke native sharing directly from this click.
-      await shareNative({ files: [shareFile], title: "My Bible Verse for 2027" });
-      setAction("Your card was sent to the selected app.");
-      shareDialog.current?.close();
-    } catch (e) {
-      setNativeFailed(true);
-      setShareError(e instanceof DOMException && e.name === "AbortError"
-        ? "Sharing was canceled or no app was available. Try again, or download the image below."
-        : "The browser could not open image sharing. Download the image below and upload it in the app.");
-    } finally {
-      setNativeSharing(false);
     }
   }
   return (
@@ -700,23 +672,16 @@ function MyVerse() {
                 <button
                   className="button"
                   disabled={exporting || !translation}
-                  onClick={() => void act("Facebook")}
+                  onClick={() => void act(true)}
                 >
-                  <Facebook size={18} /> Facebook
-                </button>
-                <button
-                  className="button outline"
-                  disabled={exporting || !translation}
-                  onClick={() => void act("Instagram")}
-                >
-                  <Instagram size={18} /> Instagram
+                  <Share2 size={17} /> Share
                 </button>
                 <button
                   className="button outline"
                   disabled={exporting || !translation}
                   onClick={() => void act()}
                 >
-                  <Download size={18} /> Download
+                  <Download size={18} /> {exporting ? "Preparing…" : "Download"}
                 </button>
                 <button
                   className="print-button"
@@ -727,53 +692,11 @@ function MyVerse() {
                   <Printer size={19} />
                 </button>
               </div>
-              <p className="social-share-help">
-                Share your verse image using your device’s share menu, or
-                download it and upload it in the app.
-              </p>
               {action && <Notice>{action}</Notice>}
             </>
           )
         )}
       </div>
-      <dialog ref={shareDialog} className="verse-share-dialog" aria-labelledby="verse-share-title">
-        <div className="admin-preview-heading">
-          <h2 id="verse-share-title">Share on {sharePlatform}</h2>
-          <form method="dialog"><button className="print-button" aria-label="Close sharing"><X size={20} /></button></form>
-        </div>
-        {exporting ? <p role="status">Preparing your verse image…</p> : shareFile ? (
-          <>
-            <p>Your verse image is ready.</p>
-            {nativeAvailable && !macChrome && !nativeFailed ? (
-              <>
-                <p>Open the share menu and choose {sharePlatform} if it is available.</p>
-                <button className="button" disabled={nativeSharing} onClick={() => void sharePreparedImage()}>
-                  Share verse image
-                </button>
-              </>
-            ) : (
-              <>
-                <p>Download your verse image and open {sharePlatform}. In a new post, choose Photo/video{sharePlatform === "Instagram" ? " or Create" : ""} and select the downloaded PNG.</p>
-                <button className="button" onClick={() => {
-                  window.open(platformUrl, "_blank", "noopener,noreferrer");
-                  downloadCard(shareFile);
-                  setShareError(`Image downloaded. Attach it to your new ${sharePlatform} post. If a new tab did not open, use Open ${sharePlatform} below.`);
-                }}>
-                  <Download size={18} /> Download image and open {sharePlatform}
-                </button>
-              </>
-            )}
-            <div className="verse-share-options">
-              <button className="button outline" disabled={nativeSharing} onClick={() => {
-                downloadCard(shareFile);
-                setShareError(`Image downloaded. Open ${sharePlatform} and select it for your post.`);
-              }}><Download size={18} /> Download image</button>
-              <a className="button outline" href={platformUrl} target="_blank" rel="noopener noreferrer">Open {sharePlatform} <ArrowUpRight size={18} /></a>
-            </div>
-          </>
-        ) : <button className="button" onClick={() => void act(sharePlatform)}>Try preparing again</button>}
-        {shareError && <Notice>{shareError}</Notice>}
-      </dialog>
     </main>
   );
 }

@@ -35,13 +35,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [language, updateLanguage] = useState<Language>(
       (localStorage.getItem("fgaim-language") as Language) || "en",
     );
-  async function load(id: string) {
+  async function load(id: string, signal?: AbortSignal) {
     const { data, error } = await supabase!
       .from("profiles")
       .select("*")
       .eq("id", id)
+      .abortSignal(signal ?? new AbortController().signal)
       .single();
-    if (!error && data) {
+    if (!error && data && !signal?.aborted) {
       setProfile(data);
       updateLanguage(data.preferred_language);
     }
@@ -52,26 +53,42 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return;
     }
     let live = true;
+    let receivedAuthEvent = false;
     supabase.auth
       .getSession()
-      .then(async ({ data, error }) => {
-        if (!live) return;
+      .then(({ data, error }) => {
+        if (!live || receivedAuthEvent) return;
         setUser(data.session?.user ?? null);
-        if (data.session?.user) await load(data.session.user.id);
         setLoading(false);
         if (error) console.error(error.message);
       })
-      .catch(() => setLoading(false));
+      .catch(() => { if (live && !receivedAuthEvent) setLoading(false); });
     const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!live) return;
+      receivedAuthEvent = true;
       setUser(session?.user ?? null);
-      if (session?.user) setTimeout(() => void load(session.user.id), 0);
-      else setProfile(null);
+      setLoading(false);
     });
     return () => {
       live = false;
       data.subscription.unsubscribe();
     };
   }, []);
+  // Profile details must not block OAuth completion or member-page routing.
+  const userId = user?.id;
+  useEffect(() => {
+    setProfile(null);
+    if (!userId || !supabase) return;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    void load(userId, controller.signal)
+      .catch((e) => { if (!controller.signal.aborted) console.error(e); })
+      .finally(() => clearTimeout(timeout));
+    return () => {
+      clearTimeout(timeout);
+      controller.abort();
+    };
+  }, [userId]);
   async function setLanguage(l: Language) {
     if (user && supabase) {
       const { error } = await supabase

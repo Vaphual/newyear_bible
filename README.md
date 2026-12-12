@@ -42,18 +42,36 @@ Different members may receive the same verse. Exclusive distribution is not enab
 
 ## Hosting
 
-Run `npm run build` and deploy `dist/` as a static SPA. Configure your host to rewrite unknown application paths to `/index.html` (see `public/_redirects`). The Supabase URL and public key must be supplied **at build time**; setting them only after the static bundle has built will not connect the app.
+Run `npm run build` and deploy `dist/` as a static SPA. Configure your host to serve `/index.html` for client-side routes such as `/login` and `/my-verse`. On Cloudflare Workers Static Assets, use `assets.not_found_handling: "single-page-application"` with `assets.directory: "./dist"`. The Supabase URL and public key must be supplied **at build time**; setting them only after the static bundle has built will not connect the app.
 
-The card uses `html-to-image` at 3× resolution and waits for fonts. Native Web Share shares an image where supported; the fallback downloads the card for manual upload. Printing isolates the verse card. Test Burmese line wrapping with the actual approved catalog, especially long verses. Font families have system fallbacks; production can self-host licensed Google Fonts if desired.
+The card uses `html-to-image` at 3× resolution and waits for fonts. Native Web Share shares an image where supported; the fallback copies scripture and a public home link. Printing isolates the verse card. Test Burmese line wrapping with the actual approved catalog, especially long verses. Font families have system fallbacks; production can self-host licensed Google Fonts if desired.
 
 ## Verification
 
 `npm test` uses an embedded PostgreSQL instance to execute the actual migration and test authentication checks, RLS/grants, duplicate assignment stability under queued requests, language snapshot preservation, catalog import validation, and administrator authorization. PGlite serializes requests; independent multi-connection contention should also be verified on the target Supabase project. The browser UI still needs live Supabase credentials and approved scripture for end-to-end release verification.
 
-## Social sharing
+## Sharing
 
-`/my-verse` shows Facebook, Instagram, Download, and Print in that order. A social button immediately opens a dialog with image preparation progress. Once the image is ready, “Share verse image” calls the `react-share` native sharing helper directly from a fresh click. Chrome on Mac uses a “Download image and open Facebook/Instagram” action for manual attachment, even when canShare reports support. Unsupported browsers and failed native shares also show this fallback. Canceled shares, permission failures, and image generation errors produce visible feedback, with retry where appropriate. No link-only Facebook sharing is used. Existing `/shared-verse` links remain accessible.
+The original card actions are Share, Download, and Print. Share uses the device’s native image share menu where supported; otherwise it copies the selected verse and public website link. Download exports the card as a PNG. Native sharing and clipboard access require a secure context (HTTPS, with a localhost exception). Existing `/shared-verse` links remain accessible.
 
-Browsers cannot preselect Facebook or Instagram in the native chooser or upload a PNG directly into Facebook’s website composer. On unsupported browsers, users download the image and attach it manually. Actual app handoff requires phone verification.
+For the sharing regression check, start Vite on port 5175 and run `node tests/sharing.browser.mjs`. Account data and native sharing are mocked.
 
-For the sharing regression check, start `npm run dev -- --host 127.0.0.1 --port 5175`, then run `node tests/sharing.browser.mjs`. It mocks account data and OS sharing, and checks desktop/mobile dialogs, preparation, native sharing activation, download fallback, cancellation, permission errors, and preparation retries.
+## Domains and Google callbacks
+
+The temporary deployment is `https://newyear-bible.vaphualstudio.workers.dev`. The planned production domain is `https://www.newyearbible.fgaim.church`. The application builds Google/Facebook login, signup verification, and password reset callbacks from `window.location.origin`; neither website domain is hardcoded in application code.
+
+While testing, use the temporary origin as the Supabase Auth Site URL and allow `https://newyear-bible.vaphualstudio.workers.dev/login` as a redirect. When the custom domain is connected to Cloudflare and HTTPS is working:
+
+1. Change the Supabase Auth Site URL to `https://www.newyearbible.fgaim.church`.
+2. Add these exact Redirect URLs:
+   - `https://www.newyearbible.fgaim.church/login`
+   - `https://www.newyearbible.fgaim.church/my-verse`
+   - `https://www.newyearbible.fgaim.church/login?reset=1`
+3. Keep the temporary and development callbacks allowed for as long as those environments are in use.
+4. Test Google login, email verification, and password reset from the custom domain. Users will sign in again because browser sessions are stored separately per origin.
+
+Google Cloud’s OAuth redirect URI remains the Supabase callback shown in the provider dashboard, not either website’s `/login` route. No application code change is required solely to switch website domains.
+
+Session readiness is independent of profile loading. Profiles load in a separate effect with cancellation and a 15-second request timeout; a delayed profile cannot hold the protected pages on “Preparing your space…”. Build and redeploy `dist/` after changing source; rebuilding locally does not update Cloudflare.
+
+To verify OAuth loading locally, start Vite on port 5175 and run `node tests/oauth.browser.mjs`. It uses a fake session and simulated callback, stalls profile responses, and checks navigation and callback errors. It does not perform a real Google account login.

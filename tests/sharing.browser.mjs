@@ -25,58 +25,38 @@ try{
 
 
  await page.route('**/src/export.ts',route=>route.fulfill({contentType:'application/javascript',body:`export async function exportVerseCard(element, filename) { await new Promise(r=>setTimeout(r,400)); if(window.failExport){window.failExport=false;throw Error('Image rendering failed')} return new File([element.textContent],filename,{type:'image/png'}); }`}));
+
  for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
   await page.setViewportSize(viewport);await page.goto('http://127.0.0.1:5175/my-verse');
-  const facebook=page.getByRole('button',{name:'Facebook',exact:true});await facebook.waitFor();
+  const share=page.getByRole('button',{name:'Share',exact:true});await share.waitFor();
+  assert.deepEqual(await page.locator('.card-actions button').evaluateAll(items=>items.map(b=>b.getAttribute('aria-label')||b.textContent.trim())),['Share','Download','Print verse card']);
+  assert.equal(await page.getByRole('button',{name:'Facebook',exact:true}).count(),0);
+  assert.equal(await page.getByRole('button',{name:'Instagram',exact:true}).count(),0);
+  assert.equal(await page.locator('.verse-share-dialog').count(),0);
   await page.evaluate(()=>{
-   Object.defineProperty(navigator,'userAgent',{configurable:true,value:'Mozilla/5.0 (Macintosh; Intel Mac OS X) Chrome/140.0'});
-   Object.defineProperty(navigator,'maxTouchPoints',{configurable:true,value:0});
+   window.shared=[];
    Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>true});
-   Object.defineProperty(navigator,'share',{configurable:true,value:async()=>{throw Error('Mac flow must not invoke native sharing')}});
-   window.opened=[];window.open=url=>{window.opened.push(url);return null};
+   Object.defineProperty(navigator,'share',{configurable:true,value:async data=>{window.shared.push(data.files[0].name)}});
   });
-  await facebook.click();const macDialog=page.getByRole('dialog',{name:'Share on Facebook'});
-  await macDialog.getByRole('button',{name:'Download image and open Facebook'}).waitFor();
-  assert.equal(await macDialog.getByRole('button',{name:'Share verse image'}).count(),0);
-  const macDownload=page.waitForEvent('download');await macDialog.getByRole('button',{name:'Download image and open Facebook'}).click();
-  assert.match((await macDownload).suggestedFilename(),/-en.png$/);assert.equal(await page.evaluate(()=>window.opened[0]),'https://www.facebook.com/');
-  await page.keyboard.press('Escape');
+  await share.click();await page.getByRole('status').filter({hasText:'Your card is ready to share.'}).waitFor();
+  assert.match(await page.evaluate(()=>window.shared[0]),/-en.png$/);
   await page.evaluate(()=>{
-   Object.defineProperty(navigator,'userAgent',{configurable:true,value:'Test native-sharing browser'});
    Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>false});
+   Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.copied=text}}});
   });
-  await facebook.click();const dialog=page.getByRole('dialog',{name:'Share on Facebook'});
-  await dialog.waitFor({state:'visible'});await dialog.getByText('Preparing your verse image…').waitFor();
-  await dialog.getByText('Download your verse image and open Facebook.',{exact:false}).waitFor();
-  const download=page.waitForEvent('download');await dialog.getByRole('button',{name:'Download image',exact:true}).click();assert.match((await download).suggestedFilename(),/-en.png$/);
-  assert.equal(await dialog.getByRole('link',{name:'Open Facebook'}).getAttribute('href'),'https://www.facebook.com/');
-  await page.keyboard.press('Escape');assert(await facebook.evaluate(el=>document.activeElement===el));
+  await share.click();await page.getByRole('status').filter({hasText:'Verse and website link copied.'}).waitFor();
+  assert((await page.evaluate(()=>window.copied)).includes(records[0].en_text));
+  const download=page.waitForEvent('download');await page.getByRole('button',{name:'Download',exact:true}).click();assert.match((await download).suggestedFilename(),/-en.png$/);
+  await page.evaluate(()=>{window.printed=false;window.print=()=>{window.printed=true}});
+  await page.getByRole('button',{name:'Print verse card'}).click();assert(await page.evaluate(()=>window.printed));
   await page.evaluate(()=>{
-   window.mode='cancel';window.shared=[];
-   document.addEventListener('click',()=>{window.freshClick=true;setTimeout(()=>window.freshClick=false,0)},true);
    Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>true});
-   Object.defineProperty(navigator,'share',{configurable:true,value:async data=>{
-    if(!window.freshClick)throw new Error('Sharing lost click activation');
-    if(window.mode==='cancel')throw new DOMException('cancel','AbortError');
-    if(window.mode==='denied')throw new DOMException('denied','NotAllowedError');
-    window.shared.push(data.files[0].name);
-   }});
+   Object.defineProperty(navigator,'share',{configurable:true,value:async()=>{throw new DOMException('cancel','AbortError')}});
   });
-  await facebook.click();await dialog.getByRole('button',{name:'Share verse image'}).click();
-  await dialog.getByText('Sharing was canceled or no app was available.',{exact:false}).waitFor();
-  assert.equal(await dialog.getByRole('button',{name:'Share verse image'}).count(),0);
-  await page.keyboard.press('Escape');await facebook.click();
-  await page.evaluate(()=>window.mode='denied');await dialog.getByRole('button',{name:'Share verse image'}).click();
-  await dialog.getByText('The browser could not open image sharing.',{exact:false}).waitFor();
-  await page.keyboard.press('Escape');await facebook.click();
-  await page.evaluate(()=>window.mode='success');await dialog.getByRole('button',{name:'Share verse image'}).click();
-  await dialog.waitFor({state:'hidden'});assert.equal(await page.evaluate(()=>window.shared.length),1);
-  await page.evaluate(()=>window.failExport=true);
-  await page.getByRole('button',{name:'Instagram',exact:true}).click();const instagram=page.getByRole('dialog',{name:'Share on Instagram'});
-  await instagram.getByText('Image rendering failed',{exact:false}).waitFor();await instagram.getByRole('button',{name:'Try preparing again'}).click();
-  await instagram.getByRole('button',{name:'Share verse image'}).click();await instagram.waitFor({state:'hidden'});
+  await share.click();await page.waitForFunction(()=>!document.querySelector('.card-actions button').disabled);
+  assert.equal(await page.getByRole('status').count(),0);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  }
- assert.deepEqual(errors,[]);console.log('PASS: Mac Chrome download-and-open flow; immediate dialog and progress; unsupported native sharing; PNG download; app links; native share click activation; visible cancel/denial feedback; export failure/retry; desktop/mobile.');
+ assert.deepEqual(errors,[]);console.log('PASS: original Share/Download/Print controls; native image sharing; clipboard fallback; PNG download; print; cancellation; desktop/mobile.');
 
 }finally{await browser.close()}

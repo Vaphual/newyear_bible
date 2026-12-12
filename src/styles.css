@@ -54,14 +54,3 @@
 .admin-preview-heading button{height:40px}
 @media(max-width:640px){.admin-preview-dialog{padding:16px}}
 
-.social-share-help{max-width:470px;margin:12px auto 0;text-align:center;font-size:12px;line-height:1.7;color:#667078}
-@media print{.social-share-help{display:none!important}}
-
-.card-actions{flex-wrap:wrap}
-.card-actions .button{min-width:0;padding:13px 18px}
-
-.verse-share-dialog{width:calc(100% - 32px);max-width:540px;max-height:90dvh;margin:auto;padding:24px;border:1px solid #dfd6c7;border-radius:20px;background:#fffaf3;color:var(--navy);overflow:auto;box-shadow:0 20px 80px #0f1f2e40}
-.verse-share-dialog::backdrop{background:#0f1f2e99}
-.verse-share-dialog p{font-size:14px;line-height:1.7;margin-bottom:16px}
-.verse-share-options{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
-.verse-share-options .button{gap:10px;padding:13px 18px}
