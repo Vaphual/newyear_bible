@@ -1,6 +1,18 @@
 # FGAIM · New Year Bible Verse 2027
 
-React 19, TypeScript, Vite, Tailwind CSS, Supabase Auth/PostgreSQL, Lucide, and PNG card export. The original supplied church/sky photography and logos are used without substituting stock imagery. Images are already compact (church 376 KB, sky 81 KB); the reference sheet is not loaded by the application.
+A church verse-drawing app built with React 19, TypeScript, Vite, Tailwind CSS, Supabase Auth/PostgreSQL, Lucide, and `html-to-image` for PNG exports.
+
+Members choose English, Myanmar, or Zomi before drawing **one verse total for 2027**. Each language has its own approved list; references and excerpts do not have to match across languages. The assigned verse and language stay fixed after the draw.
+
+## Member experience
+
+- The home page retains **New Year Bible Verse 2027**. Guests and members without an assignment see **Get My Verse**. Members who have drawn see their existing verse card and **Open My Verse**.
+- `/my-verse` requires an explicit language selection before **Draw my verse** becomes available. No language is preselected, and opening the page or selecting a language does not draw a verse.
+- Returning visits, refreshes, repeated submissions, and requests for a different language return the existing assignment. There is no regenerate action or language switch for an assigned card.
+- Card actions are **Share**, **Download**, and **Print**. Separate Facebook and Instagram share buttons and the `react-share` dependency have been removed.
+- `/preview` is a labeled Psalm 23:1 KJV design preview and never creates a member assignment. Existing `/shared-verse` links remain readable.
+
+Application codes are `en`, `mm`, and `zm`. The translation table retains `en`, `my`, and `zom` for compatibility; adapters also support older preferences and shared links. Profile language preferences do not change an assignment’s locked language.
 
 ## Local development
 
@@ -8,74 +20,197 @@ React 19, TypeScript, Vite, Tailwind CSS, Supabase Auth/PostgreSQL, Lucide, and 
 npm install
 cp .env.example .env
 npm run dev
+```
+
+Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in `.env` to the project URL and public publishable/anon key. Use the root URL (`https://YOUR_PROJECT.supabase.co`) without `/rest/v1/` or `/auth/v1/`; the SDK adds those paths. Restart Vite after changing environment variables. Never put a service-role key in a Vite variable.
+
+Without Supabase configuration, the visual site and design preview remain available, while authentication reports that member services are awaiting setup.
+
+```sh
 npm run build
 npm test
 ```
 
-Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to your Supabase project URL and public publishable/anon key, then rebuild. Use the project root URL (`https://YOUR_PROJECT.supabase.co`) without `/rest/v1/` or `/auth/v1/`; the SDK adds service paths. Restart the development server after changing `.env`. Never put a service-role key in Vite variables. Without configuration, the visual site remains available, and authentication explicitly reports that member services are awaiting setup. `/preview` is a labeled design preview; it never creates an assignment.
+The development server binds to `0.0.0.0` for LAN testing. A phone must use the computer’s LAN address, for example `http://192.168.1.153:5173`, rather than `localhost`. Native sharing and clipboard access require HTTPS, except for the browser’s localhost development exception; HTTP on a LAN address does not provide that exception.
 
-## Supabase release setup
+## Database setup and migration order
 
-1. Apply all SQL files in `supabase/migrations/` in filename order in a **fresh** Supabase project using the SQL editor or Supabase CLI. Existing projects should apply the new `202611070001_social_auth_profiles.sql` migration before enabling social sign-in.
-2. Enable email/password and **Confirm email** in Supabase Auth. Set the Site URL to the deployed origin and allow `/my-verse` and `/login?reset=1` as redirect URLs on that origin. Configure production SMTP, rate limits, and a minimum password length of 12. Configure leaked-password protection if available on your project.
-3. Register and verify your administrator account, then add its UUID through the trusted SQL editor: `insert into public.admin_users(user_id) values ('ADMIN_AUTH_USER_UUID');`. Client users cannot grant themselves this role.
-4. Open `/admin`. Fill `public/verse-import-template.json` with church-approved, licensed text, source attribution, and a highlighted phrase that occurs in each language's text. JSON and CSV use the same flat column names. Optional language reference columns localize scripture references. Upload complete records; any invalid row rejects the whole transaction. Reimport the same ID to edit translations. Reimport deactivates the verse until reviewed. Activate reviewed verses individually.
-5. The application deliberately ships **no production scripture seed** because Zomi and Burmese approved translations were not provided. All three translations are required before assignment. The Psalm 23:1 KJV design preview is isolated from member assignments. No scripture is machine translated.
-6. Verify signup, verification email, login, password reset, remembered session, logout, profile preference persistence, all three languages, admin denial for members, card downloads and native sharing in the production browser.
+For a fresh project, apply every file in [supabase/migrations](supabase/migrations/) in filename order using Supabase SQL Editor or the Supabase CLI. For an existing installation, apply its outstanding migrations in the same order before deploying the new UI.
 
-## Google and Facebook sign-in
+| Migration | Purpose |
+| --- | --- |
+| `202610300001_initial.sql` | Tables, RLS, administrator functions, assignment snapshots, and immutability. |
+| `202611070001_social_auth_profiles.sql` | Profile creation for social sign-in, including missing provider names. |
+| `202612120001_chosen_language_assignment.sql` | Required language choice and one permanent assignment per member/year. Backfills existing assignment languages from profile preferences, defaulting to English when absent. |
+| `202612120002_independent_language_catalogs.sql` | Separate language catalogs, single-language imports, and draws restricted to the chosen catalog. Retires the merged pool. |
+| `202612120003_editorial_emphasis_titles.sql` | Short editorial title validation and correction of catalog and assigned-card headlines from the supplied documents. |
 
-The login and account creation screens use Supabase OAuth and return to `/login`, which sends authenticated members to `/my-verse`. Add the exact production and local `/login` URLs (for example `http://localhost:5173/login`) to Supabase Auth's redirect allow list. Canceled or failed callbacks display their error on the login screen.
+**The independent-catalog migration deactivates the old merged pool. New draws resume after the independent entries are imported, reviewed, and activated.** Existing assignments remain available.
 
-- Enable [Google](https://supabase.com/docs/guides/auth/social-sign-in/auth-google) in Supabase Auth providers and configure a Google web OAuth client ID and secret. Register the Supabase callback URL shown in the dashboard as an authorized redirect URI in Google Cloud.
-- Enable [Facebook](https://supabase.com/docs/guides/auth/social-sign-in/auth-facebook) in Supabase Auth providers. Create a Meta app with Facebook Login, add the Supabase callback URL to Valid OAuth Redirect URIs, and enter the App ID and App Secret in Supabase. Complete Meta’s requirements for public access before releasing login to users outside the app’s test roles.
-- Keep provider secrets in Supabase; the existing two public Vite environment variables are sufficient. Apply the social profile migration so accounts without provider names can register. Missing names default to `Member` and `—`; members can edit them on their profile.
-- Before release, verify both providers with new and existing accounts, Facebook email permission, canceled consent, logout, and the Remember me setting.
+Run the **entire** editorial-title migration, including `begin;` through `commit;`. Its approved title data and assignment-trigger changes now live inside one self-contained `DO` statement, with no temporary-table dependency. The correction can safely be retried. Its notice reports how many catalog titles and assigned cards were corrected.
+
+### Administrator account and imports
+
+There is no default administrator username or password. Register and verify a normal account, find its UUID in Supabase Auth, and grant access through the trusted SQL Editor:
+
+```sql
+insert into public.admin_users(user_id)
+values ('ADMIN_AUTH_USER_UUID')
+on conflict (user_id) do nothing;
+```
+
+Sign in with that account and open `/admin`. Upload the independent JSON files below, or CSV with the same columns as [the import template](public/verse-import-template.json). Review the cards and activate approved entries. Reimporting an ID updates its catalog content and deactivates it until reviewed and activated again. Invalid rows reject the import transaction.
+
+The application does not automatically seed or activate production scripture. Members can draw only from active, complete entries in their chosen language. Legacy merged entries remain available for historical previews but cannot be reactivated.
+
+## Independent verse catalogs
+
+The supplied English, Myanmar, and Zomi DOCX files differ in references and excerpt scope. Each is converted independently; no missing translations are fabricated and no scripture is machine translated.
+
+| Language | App code | Import file | Prepared entries |
+| --- | --- | --- | --- |
+| English | `en` | [catalog-en.json](data/catalog-en.json) | 157 |
+| Myanmar | `mm` | [catalog-mm.json](data/catalog-mm.json) | 162 |
+| Zomi | `zm` | [catalog-zm.json](data/catalog-zm.json) | 144 |
+
+The Zomi document contains 159 entries; 15 have no supplied verse text and are excluded. See [catalog-review.md](data/catalog-review.md) and [catalog-review.json](data/catalog-review.json) for missing text, reference differences, and source labels. Older merged review reports are historical.
+
+Each import record uses these fields:
+
+| Field | Meaning |
+| --- | --- |
+| `id` | Stable unique ID prefixed `EN-`, `MM-`, or `ZM-`, such as `EN-GEN-012-002`. |
+| `language` | `en`, `mm`, or `zm`. |
+| `reference` | The reference for that language’s excerpt. |
+| `text` | The supplied full verse/excerpt text. |
+| `highlight` | The source document’s short editorial Emphasis/title. |
+| `source` | The supplied translation/source label. |
+
+The same reference can appear in different language catalogs. Duplicate IDs or references within a language are rejected. Each record needs only its own language’s text, title, and source.
+
+To regenerate the files from the supplied documents:
+
+```sh
+python3 scripts/convert_verse_documents.py \
+  --english /path/to/Eng.docx \
+  --myanmar /path/to/Myn.docx \
+  --zomi /path/to/Zomi.docx
+```
+
+The default output directory is `data`; use `--output-dir` to choose another directory. Review generated catalogs and reports before importing.
+
+### Editorial emphasis titles
+
+`highlight`, stored as `highlighted_phrase`, is a short emphasis heading, such as **A Great Nation**. It is not the whole verse or an automatically extracted first sentence. The converter preserves the source document’s Emphasis/title column verbatim.
+
+Titles must be nonempty, at most 200 characters, and different from the full verse. They can summarize the message and do not need to be literal substrings of the verse.
+
+Migration `202612120003_editorial_emphasis_titles.sql` updates import validation and repairs existing catalog and assignment headlines by matching the exact language and verse text against the approved document data. It preserves verse wording, IDs, references, chosen languages, activation status, and assignment counts. Unknown or edited verse text is left untouched. Assignment immutability is restored within the same correction statement.
+
+Existing matching records do not need reimporting to receive corrected titles. Refresh the website after running the migration. The corrected catalog files supply titles for future imports. Historical migrations retain their original validation; apply the full migration sequence on fresh installations.
+
+## Verse card, export, and sharing
+
+Cards have fixed **9:16 Instagram Story proportions**: 360 × 640 CSS pixels on screen, scaled down for narrow screens, and **1080 × 1920 pixels** for shared/downloaded PNGs. Longer content changes font sizes rather than card dimensions.
+
+The headline and verse have separate reserved sections, independently measured fonts, a divider, and a 12-pixel layout gap. Fitting reruns when content, width, or loaded fonts change, with room for cursive glyphs and Myanmar combining marks. The old card-top content and “A promise to carry with you” subtitle are removed.
+
+An original ivory-paper watercolor background combines abstract blue washes, olive botanical accents, mountains, and a warm sun. It is a separate decorative image layer so the full artwork survives PNG export. Cards use navy text and the existing church logo in the footer. See [the artwork prompt and provenance](docs/verse-background-prompt.md); the asset is [verse-paper-watercolor.jpg](public/assets/verse-paper-watercolor.jpg). The home page retains the supplied church and sky photography.
+
+**Share** exports the card as a PNG `File` and uses `navigator.canShare({ files })` and `navigator.share({ files })` when supported. The device/browser determines which sharing destinations appear; the app cannot force Facebook or Instagram to accept the image. A successful native share does not require a manual download first. Where file sharing is unavailable, the fallback copies the verse, reference, and public website link. **Download** saves the PNG; **Print** isolates the verse card.
+
+Sharing and clipboard access require a secure context. Browser/OS support varies, so verify the actual production URL on target devices. Font families have system fallbacks; test the approved Myanmar text and loaded fonts before release.
+
+## Authentication and redirects
+
+Enable email/password and **Confirm email** in Supabase Auth. Configure production SMTP, rate limits, a minimum password length of 12, and leaked-password protection where available.
+
+Google and Facebook sign-in use Supabase OAuth. The app returns to `/login`, then sends authenticated members to `/my-verse`. Login, email verification, and password reset callbacks are built from `window.location.origin`; the website domain is not hardcoded.
+
+- Enable the required provider in Supabase Auth and store provider secrets there. Only the two public Vite environment variables belong in the client build.
+- For Google, configure a web OAuth client and register the Supabase callback shown in the provider dashboard as an authorized redirect URI in Google Cloud.
+- For Facebook, configure Facebook Login and the Supabase callback in Meta’s Valid OAuth Redirect URIs. Complete provider requirements for public access before testing outside the app’s test roles.
+- The social-profile migration supplies missing names as `Member` and `—`; members can edit them on their profile.
+
+Set Supabase Auth’s **Site URL** to the deployed origin and add these exact paths to its **Redirect URLs** for every environment in use:
+
+```text
+https://YOUR_SITE/login
+https://YOUR_SITE/my-verse
+https://YOUR_SITE/login?reset=1
+```
+
+Allow the corresponding local `/login`, `/my-verse`, and password-reset URLs during development. For phone testing, allow the LAN-origin URLs too. The phone must return to the LAN host rather than the computer’s `localhost`.
+
+The temporary deployment is `https://newyear-bible.vaphualstudio.workers.dev`. The planned production origin is `https://www.newyearbible.fgaim.church`. Once the custom domain and HTTPS work, change the Site URL and allow its three redirect URLs above. Keep temporary/development redirects while those environments remain in use. Website sessions are stored separately per origin, so users sign in again after a domain change.
+
+Google Cloud’s redirect URI stays the **Supabase provider callback**, rather than the website’s `/login` route. Switching website domains alone does not require an application code change.
+
+Session readiness is independent of profile loading. Profiles load separately with cancellation and a 15-second timeout, so a delayed profile response cannot indefinitely block protected pages on “Preparing your space…”.
+
+## Hosting on Cloudflare
+
+Build with `npm run build` and deploy `dist/` as a static SPA. Provide `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` **at build time**; setting variables after the bundle is built does not configure that bundle.
+
+Configure client-route fallback so direct visits to `/login`, `/my-verse`, `/admin`, and `/shared-verse` serve `/index.html`. For Cloudflare Workers Static Assets, use:
+
+```json
+{
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
+```
+
+Rebuild and redeploy after source or build-environment changes. Building locally does not update the deployed Cloudflare app.
 
 ## Security and persistence
 
-`assign_verse_2027()` derives identity from `auth.uid()`, verifies the email, takes a per-member transaction advisory lock, returns an existing assignment first, and samples only active, complete verses. The `(user_id,year)` unique constraint is a second concurrency safeguard. Shared catalog locks make selection and translation snapshot creation consistent with concurrent imports. Each assignment stores reference and all approved translation snapshots; catalog edits and deactivation cannot change an assigned card. Deletion of referenced users/verses is restricted to preserve assignments. A trigger rejects assignment updates and deletes even by ordinary administrator operations.
+`assign_verse_2027(chosen_language)` derives identity from `auth.uid()`, verifies email, takes a per-member/year advisory lock, and returns an existing assignment before considering a new draw. A unique `(user_id, year)` constraint provides an additional concurrency safeguard. The no-argument overload only retrieves an existing assignment; it cannot create a draw without a language choice.
 
-RLS permits members to read only their own profile and assignment. Column grants permit changing names/language only. Catalog and administrator operations are security-definer functions with an empty search path and explicit administrator checks. Clients receive no direct assignment or catalog write grants. A database owner remains a trusted operator who can deliberately change database rules; never expose that access.
+New draws sample active entries from the chosen language’s catalog and store its reference, language, and translation snapshot. Catalog locks keep imports and snapshot creation consistent. Existing multilingual snapshots remain readable. Different members may receive the same verse; exclusive distribution is not enabled.
 
-Different members may receive the same verse. Exclusive distribution is not enabled. No regenerate operation exists.
+Catalog edits or deactivation do not change assigned cards. Referenced users/verses cannot be deleted, and a trigger rejects assignment updates/deletes during ordinary member and administrator operations. The editorial-title migration is an explicit database-owner correction limited to headings.
 
-## Hosting
-
-Run `npm run build` and deploy `dist/` as a static SPA. Configure your host to serve `/index.html` for client-side routes such as `/login` and `/my-verse`. On Cloudflare Workers Static Assets, use `assets.not_found_handling: "single-page-application"` with `assets.directory: "./dist"`. The Supabase URL and public key must be supplied **at build time**; setting them only after the static bundle has built will not connect the app.
-
-Shared and downloaded cards use a separate 9:16 portrait layout exported by `html-to-image` at 1080 × 1920 pixels. The exporter waits for fonts and measures the full text, resizing the title and verse independently within separate reserved sections. A 12-pixel gap separates the sections, with extra room for cursive glyphs and Myanmar combining marks. Long headlines shrink within their own section rather than extending into the verse. Onscreen cards use fixed 9:16 proportions (360 × 640 CSS pixels, reduced only to fit narrow screens). Title and verse fonts are measured again when the translation, available width, or loaded fonts change; the card does not grow with longer text. Native Web Share shares an image where supported; the fallback copies scripture and a public home link. Printing isolates the verse card. Test Burmese line wrapping with the actual approved catalog, especially long verses. Font families have system fallbacks; production can self-host licensed Google Fonts if desired.
+RLS restricts profile and assignment reads to their owner. Profile column grants allow edits to names and language preferences. Catalog/administrator functions use an empty search path and explicit administrator checks. Clients have no direct catalog or assignment write grants and cannot grant themselves administrator access. Database-owner access remains trusted and must not be exposed to clients.
 
 ## Verification
 
-`npm test` uses an embedded PostgreSQL instance to execute the actual migration and test authentication checks, RLS/grants, duplicate assignment stability under queued requests, language snapshot preservation, catalog import validation, and administrator authorization. PGlite serializes requests; independent multi-connection contention should also be verified on the target Supabase project. The browser UI still needs live Supabase credentials and approved scripture for end-to-end release verification.
+`npm test` runs database tests serially in one process using PGlite and the actual migrations. Coverage includes authentication, RLS/grants, administrator authorization, duplicate assignment stability, language locking/backfills, independent imports of all 463 records, exact text/reference preservation, title validation, and headline-only correction of legacy/current assignments. It also executes the self-contained correction block outside the migration’s outer transaction and verifies safe retries and restored immutability. PGlite serializes requests; verify independent multi-connection contention against the target Supabase project before release.
 
-## Sharing
+For browser regression checks, start Vite in one terminal:
 
-The original card actions are Share, Download, and Print. Share uses the device’s native image share menu where supported; otherwise it copies the selected verse and public website link. Download exports the card as a PNG. Native sharing and clipboard access require a secure context (HTTPS, with a localhost exception). Existing `/shared-verse` links remain accessible.
+```sh
+npm run dev -- --host 127.0.0.1 --port 5175
+```
 
-For the sharing regression check, start Vite on port 5175 and run `node tests/sharing.browser.mjs`. Account data and native sharing are mocked.
+Then run the relevant scripts in another terminal:
 
-## Domains and Google callbacks
+```sh
+node tests/oauth.browser.mjs
+node tests/language-choice.browser.mjs
+node tests/independent-admin.browser.mjs
+node tests/sharing.browser.mjs
+node tests/card-layout.browser.mjs
+node tests/portrait-export.browser.mjs
+```
 
-The temporary deployment is `https://newyear-bible.vaphualstudio.workers.dev`. The planned production domain is `https://www.newyearbible.fgaim.church`. The application builds Google/Facebook login, signup verification, and password reset callbacks from `window.location.origin`; neither website domain is hardcoded in application code.
+The scripts use Playwright, use installed Google Chrome by default on macOS, and accept `CHROME_PATH` for another executable. Elsewhere, install Playwright Chromium if needed with `npx playwright install chromium`.
 
-While testing, use the temporary origin as the Supabase Auth Site URL and allow `https://newyear-bible.vaphualstudio.workers.dev/login` as a redirect. When the custom domain is connected to Cloudflare and HTTPS is working:
+OAuth/account/admin/share APIs are mocked in their regression checks; they do not perform real provider logins or publish shares. Language-choice tests cover selection rows, homepage states, double submissions, retries, and refresh/login preservation. Layout/export checks use all prepared catalog entries independently at desktop/mobile widths, with additional narrow-mobile layout checks. PNG export checks render the longest verses and verify dimensions and visible content.
 
-1. Change the Supabase Auth Site URL to `https://www.newyearbible.fgaim.church`.
-2. Add these exact Redirect URLs:
-   - `https://www.newyearbible.fgaim.church/login`
-   - `https://www.newyearbible.fgaim.church/my-verse`
-   - `https://www.newyearbible.fgaim.church/login?reset=1`
-3. Keep the temporary and development callbacks allowed for as long as those environments are in use.
-4. Test Google login, email verification, and password reset from the custom domain. Users will sign in again because browser sessions are stored separately per origin.
+Before release, verify real signup, email confirmation, Google/Facebook login as enabled, password reset, remembered sessions, logout, all three language draws, permanent assignment behavior, member denial from administration, card downloads, printing, and native sharing on the production URL.
 
-Google Cloud’s OAuth redirect URI remains the Supabase callback shown in the provider dashboard, not either website’s `/login` route. No application code change is required solely to switch website domains.
+## Troubleshooting
 
-Session readiness is independent of profile loading. Profiles load in a separate effect with cancellation and a 15-second request timeout; a delayed profile cannot hold the protected pages on “Preparing your space…”. Build and redeploy `dist/` after changing source; rebuilding locally does not update Cloudflare.
-
-To verify OAuth loading locally, start Vite on port 5175 and run `node tests/oauth.browser.mjs`. It uses a fake session and simulated callback, stalls profile responses, and checks navigation and callback errors. It does not perform a real Google account login.
-
-For portrait export verification, start Vite on port 5175 and run `node tests/portrait-export.browser.mjs`. It checks all 426 imported translations at desktop and mobile widths for clipping, then renders actual PNGs for the longest verse in each language and verifies dimensions and visible image content.
-
-Run `node tests/card-layout.browser.mjs` with Vite on port 5175 to check all translations in the rendered React component at desktop, mobile, and narrow-mobile widths. It verifies constant card dimensions, dynamic fonts, and unclipped content.
+| Symptom | What to check |
+| --- | --- |
+| `relation "approved_verse_emphasis" does not exist` | Replace the old SQL Editor query with the entire updated `202612120003_editorial_emphasis_titles.sql` and rerun. The current script has no temporary table. |
+| `verse_assignments.language_code` contains null values | Use the updated `202612120001_chosen_language_assignment.sql`. It backfills every unassigned language, including rows without a profile, before enforcing `NOT NULL`. |
+| Missing approved text, highlight, or source during import | Use the independent catalog files and current single-language template after applying all migrations. Each record needs `language`, `text`, `highlight`, and `source`. |
+| “The church is preparing the 2027 verse collection” | Confirm that approved entries are imported and active in the chosen language. The retired merged pool is excluded from new draws. |
+| Phone loads the home page but fails after Google login | Check the final host without copying token/query fragments. Allow the LAN/deployed callback in Supabase; a phone cannot reach the computer through `localhost`. |
+| Deployed routes are blank or return a server error | Verify Cloudflare SPA fallback, build-time Supabase variables, deployed bundle freshness, and the Supabase redirect allow list. |
+| Sharing is unavailable or copies text instead | Use HTTPS and check file-sharing support on that browser/OS. Download remains available when native image sharing is unsupported. |
+| Headline still shows the full verse | Apply the editorial-title migration and refresh. An edited/unrecognized verse body requires review because the repair intentionally matches exact approved text. |

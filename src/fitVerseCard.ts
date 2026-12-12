@@ -31,7 +31,7 @@ export function fitVerseCard(card: HTMLElement): boolean {
         text.style.fontSize = `${small * 0.96}px`;
         return fits();
     }
-    const headlineFits = fit('.promise', '.headline-section', myanmar ? 25 : 48);
+    const headlineFits = fit('.promise', '.headline-section', myanmar ? 22 : 36);
     const verseFits = fit('.scripture', '.scripture-section', myanmar ? 20 : 26);
     return headlineFits && verseFits;
 }

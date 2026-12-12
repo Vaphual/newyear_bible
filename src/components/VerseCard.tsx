@@ -1,11 +1,11 @@
 import { forwardRef, useImperativeHandle, useLayoutEffect, useRef } from "react";
-import type { Assignment, Language } from "../lib";
+import { getTranslation, storedLanguage, type Assignment, type Language } from "../lib";
 import { fitVerseCard } from "../fitVerseCard";
 export const BibleVerseCard = forwardRef<
   HTMLDivElement,
   { assignment: Assignment; language: Language; preview?: boolean }
 >(({ assignment, language, preview }, ref) => {
-  const t = assignment.translations_snapshot[language];
+  const t = getTranslation(assignment, language);
   const card = useRef<HTMLDivElement>(null);
   useImperativeHandle(ref, () => card.current!, []);
   useLayoutEffect(() => {
@@ -27,27 +27,23 @@ export const BibleVerseCard = forwardRef<
   return (
     <div
       ref={card}
-      className={`verse-card portrait-card ${language === "my" ? "myanmar" : ""}`}
-      lang={language === "my" ? "my" : language === "zom" ? "zom" : "en"}
+      className={`verse-card portrait-card ${language === "mm" ? "myanmar" : ""}`}
+      lang={storedLanguage(language)}
     >
+      <img className="verse-card-art" src="/assets/verse-paper-watercolor.jpg" alt="" aria-hidden="true" />
       <div className="card-inner">
-        <div className="card-top">
-          <span>HIS WORD. YOUR YEAR.</span>
-          <span>2027</span>
-        </div>
         {t ? (
           <div className="verse-content">
-            <span className="verse-intro">A promise to carry with you</span>
             <div className="headline-section">
               <div className="promise">{t.highlighted_phrase}</div>
             </div>
+            <i className="gold-line" />
             <div className="scripture-section">
               <p className="scripture">“{t.full_text}”</p>
             </div>
             <span className="reference">
               {t.reference || assignment.reference_snapshot}
             </span>
-            <i className="gold-line" />
           </div>
         ) : (
           <div className="verse-content">
@@ -59,8 +55,9 @@ export const BibleVerseCard = forwardRef<
           </div>
         )}
         <div className="card-bottom">
-          <span>FGAIM.2027</span>
-          <span>{preview ? "DESIGN PREVIEW" : "FAITH FOR THE JOURNEY"}</span>
+          <img src="/assets/fgaim-logo-original.png" alt="FGAIM church" />
+          <span className="card-footer-brand">FGAIM · 2027</span>
+          {preview && <small>DESIGN PREVIEW</small>}
         </div>
       </div>
     </div>

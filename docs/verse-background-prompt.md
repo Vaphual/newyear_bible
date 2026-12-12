@@ -1,0 +1,9 @@
+# Verse card background
+
+Generated using the built-in image_gen tool. Reference role: the user's supplied devotional bookmark sample informed the style; the background is a new illustration without embedded verse text or logos.
+
+Final project asset: `public/assets/verse-paper-watercolor.jpg`. The generated PNG was converted to JPEG at quality 85 for delivery, with its composition and dimensions unchanged. The card uses a 9:16 layout and exports at 1080 × 1920, independently of the background asset's native dimensions.
+
+## Final prompt
+
+Create ONE original full-bleed portrait background texture for a Bible verse Instagram Story card, 9:16 aspect ratio, ideally 1080 by 1920. This is a finished background asset ONLY, no typography or UI. Style: delicate hand-painted watercolor on warm ivory cotton paper, subtle real paper grain, elegant natural abstract illustration. Composition: the central 76% of the width from 14% down to 85% of height must stay very light, nearly blank cream with extremely subtle texture, providing generous quiet space for dark verse text. Soft airy muted blue watercolor flowing in from the extreme upper-left corner, a few fine olive-green botanical leaves entering only the upper-right outer edge, restrained layered abstract blue mountain-like flowing watercolor washes along the lowest 16% of the page, with a small soft warm ochre circular sun partially behind those lower washes near the right edge. Keep all colored areas light and low contrast near the center; strongest blue confined to bottom corners. Organic, premium printed devotional stationery, serene and timeless, no photographic sky, no shiny gradients, no geometric diagonal bands. Keep the lower central footer area reasonably light for a small black church logo. No text, no letters, no numbers, no logos, no watermarks, no border or frame, no hole, no mockup, no objects outside the single rectangular artwork.

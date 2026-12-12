@@ -2,7 +2,8 @@
 import { chromium } from '@playwright/test';
 import { readFile, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
-const records = JSON.parse(await readFile(new URL('../data/verses-import.json', import.meta.url), 'utf8'));
+const {loadCatalogFixtures} = await import('./catalog-fixtures.mjs');
+const records = await loadCatalogFixtures();
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_PATH || (process.platform === 'darwin' ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' : undefined),
   headless: true,
@@ -22,6 +23,7 @@ try {
       const longest = {};
       for (const record of records) {
         for (const language of ['en', 'zom', 'my']) {
+          if (!record[language + '_text']) continue;
           card.classList.toggle('myanmar', language === 'my');
           card.lang = language;
           card.querySelector('.promise').textContent = record[language + '_highlight'];
@@ -35,7 +37,7 @@ try {
             const rect = portrait.getBoundingClientRect();
             if (rect.width !== 360 || rect.height !== 640) throw Error('Incorrect dimensions: ' + record.id);
             const inner = portrait.querySelector('.card-inner').getBoundingClientRect();
-            for (const selector of ['.card-top', '.verse-intro', '.promise', '.scripture', '.reference', '.gold-line', '.card-bottom']) {
+            for (const selector of ['.promise', '.scripture', '.reference', '.gold-line', '.card-bottom']) {
               const item = portrait.querySelector(selector);
               const bounds = item.getBoundingClientRect();
               if (bounds.top < inner.top || bounds.bottom > inner.bottom || bounds.left < inner.left || bounds.right > inner.right || item.scrollWidth > item.clientWidth + 1)
@@ -54,7 +56,7 @@ try {
         }
       }
       const images = [];
-      longest['zom-example'] = records.find(record => record.id === 'GEN-028-014');
+      longest['zom-example'] = records.find(record => record.id === 'ZM-GEN-028-014B');
       for (const sample of ['en', 'zom', 'my', 'zom-example']) {
         const language = sample === 'zom-example' ? 'zom' : sample;
         const record = longest[sample];
@@ -71,6 +73,10 @@ try {
         const context = canvas.getContext('2d');
         context.drawImage(bitmap, 0, 0);
         const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+        const leaf = context.getImageData(Math.round(canvas.width * .93), Math.round(canvas.height * .08), 1, 1).data;
+        const wash = context.getImageData(Math.round(canvas.width * .05), Math.round(canvas.height * .91), 1, 1).data;
+        if (leaf[1] <= leaf[2] + 5 || wash[2] <= wash[0] + 10) throw Error('Watercolor artwork was cropped or lost during export');
+
         let opaque = 0; let dark = 0;
         for (let i = 0; i < pixels.length; i += 4) {
           if (pixels[i + 3] > 200) opaque++;
@@ -84,7 +90,7 @@ try {
         images.push({ language: sample, id: record.id, base64: btoa(binary), size: file.size });
       }
       if (document.querySelector('.export-portrait')) throw Error('Export clone was not cleaned up');
-      return { count: records.length * 3, minFont, images };
+      return { count: records.length, minFont, images };
     }, records);
     for (const item of result.images) {
       assert(item.size > 10000);

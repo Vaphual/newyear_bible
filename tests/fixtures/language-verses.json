@@ -1,0 +1,18 @@
+[
+  {
+    "id": "GEN-012-002",
+    "reference": "Genesis 12:2",
+    "en_text": "I will make you into a great nation, and I will bless you; I will make your name great, and you will be a blessing.",
+    "en_highlight": "A Great Nation",
+    "en_source": "NIV",
+    "en_reference": "Genesis 12:2",
+    "zom_text": "Thupha a ngah dingin minam lian khatin nang hong bawlin, thupha hong pia-in, na min kong liansak ding a, nang in thupha na hi ding hi.",
+    "zom_highlight": "Minam lianpi ka suaksak ding",
+    "zom_source": "Zomi.docx test fixture",
+    "zom_reference": "Piancilna 12:2",
+    "my_text": "ငါသည် သင့် ကို လူမျိုး ကြီး ဖြစ် စေမည်။ ငါ ကောင်းကြီး ပေး၍ သင် ၏နာမ ကို ကြီးမြတ် စေမည်။ သင် သည် ကောင်းကြီး ခံရသောသူဖြစ် လိမ့်မည်။",
+    "my_highlight": "ကြီးမြတ်သောလူမျိုး ဖြစ်စေမည်",
+    "my_source": "Myn.docx test fixture",
+    "my_reference": "ကမ္ဘာဦး ၁၂:၂"
+  }
+]

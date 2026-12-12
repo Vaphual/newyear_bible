@@ -1,3 +1,5 @@
+> Superseded by the independent catalogs. See [catalog-review.md](catalog-review.md).
+
 # Combined verse import review
 
 Upload `verses-import.json`: 142 records with English, Zomi and Myanmar text. These pass the importer’s required-field, ID, duplicate and case-insensitive highlight-substring checks. The actual `admin_import_verses` database function also accepted all 142 records in a disposable local PGlite database. No production upload or activation has been performed.

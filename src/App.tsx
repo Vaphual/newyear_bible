@@ -41,6 +41,9 @@ import {
   languages,
   preview,
   errorMessage,
+  getTranslation,
+  normalizeLanguage,
+  storedLanguage,
   type Assignment,
   type Language,
 } from "./lib";
@@ -62,7 +65,7 @@ function LanguageSelector({ large = false }: { large?: boolean }) {
               onClick={() =>
                 void setLanguage(l.code).catch((e) => setError(errorMessage(e)))
               }
-              lang={l.code}
+              lang={l.htmlLang}
             >
               {l.label}
             </button>
@@ -146,7 +149,6 @@ function Navbar() {
               >
                 Logout <LogOut size={13} />
               </button>
-              <LanguageSelector />
             </>
           ) : (
             <>
@@ -179,34 +181,65 @@ function Footer() {
   );
 }
 function Home() {
-  const { user } = useAuth();
+  const { user, loading, language } = useAuth();
+  const userId = user?.id;
+  const [result, setResult] = useState<{ userId: string; assignment: Assignment | null; failed: boolean } | null>(null);
+  useEffect(() => {
+    if (!userId || !supabase) return;
+    let live = true;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    void Promise.resolve(supabase.from("verse_assignments").select("*").eq("year", 2027)
+      .abortSignal(controller.signal).maybeSingle())
+      .then(({ data, error }) => {
+        if (live) setResult({ userId, assignment: error ? null : data, failed: !!error });
+      })
+      .catch(() => { if (live) setResult({ userId, assignment: null, failed: true }); })
+      .finally(() => clearTimeout(timeout));
+    return () => { live = false; clearTimeout(timeout); controller.abort(); };
+  }, [userId]);
+  const memberResult = userId && result?.userId === userId ? result : null;
+  const assignment = memberResult?.assignment ?? null;
+  const checkingVerse = loading || (!!userId && !memberResult);
+  const assignedLanguage = normalizeLanguage(assignment?.language_code) || language;
   return (
     <>
       <section className="hero">
         <div className="hero-photo" />
         <div className="diagonals" />
-        <div className="hero-content">
-          <div className="eyebrow">
-            <span /> FAITH FOR A NEW BEGINNING
+        <div className={`hero-content ${assignment ? "has-assigned-verse" : ""}`}>
+          <div className="home-intro">
+            <div className="eyebrow">
+              <span /> FAITH FOR A NEW BEGINNING
+            </div>
+            <h1>
+              New Year
+              <br />
+              Bible Verse <em>2027</em>
+            </h1>
+            <div className="headline-rule" />
+            <p className="tagline">A VERSE. A YEAR. A BRIGHTER TOMORROW.</p>
+            <p className="hero-description">
+              {assignment
+                ? "Your verse for 2027 is here. Carry His promise with you throughout the year."
+                : "Let God’s Word be your daily encouragement in 2027. Receive your own Bible verse and carry His promises throughout the year."}
+            </p>
+            {checkingVerse ? <p className="home-verse-loading" role="status">Loading your verse…</p> : (
+              <Link className="button" to={user ? "/my-verse" : "/login"}>
+                {assignment ? "Open My Verse" : memberResult?.failed ? "My Verse" : "Get My Verse"} <ArrowRight size={18} />
+              </Link>
+            )}
+            <div className="hero-note">
+              <ShieldCheck size={16} />
+              <span>One verse. Chosen for you. Yours for the year.</span>
+            </div>
           </div>
-          <h1>
-            New Year
-            <br />
-            Bible Verse <em>2027</em>
-          </h1>
-          <div className="headline-rule" />
-          <p className="tagline">A VERSE. A YEAR. A BRIGHTER TOMORROW.</p>
-          <p className="hero-description">
-            Let God’s Word be your daily encouragement in 2027. Receive your own
-            Bible verse and carry His promises throughout the year.
-          </p>
-          <Link className="button" to={user ? "/my-verse" : "/login"}>
-            Get My Verse <ArrowRight size={18} />
-          </Link>
-          <div className="hero-note">
-            <ShieldCheck size={16} />
-            <span>One verse. Chosen for you. Yours for the year.</span>
-          </div>
+          {assignment && (
+            <section className="home-assigned-verse" aria-label="Your 2027 verse">
+              <BibleVerseCard assignment={assignment} language={assignedLanguage} />
+              <p><LockKeyhole size={13} /> {languages.find((l) => l.code === assignedLanguage)?.label} · Your verse for 2027</p>
+            </section>
+          )}
         </div>
         <div className="hero-caption">
           <span>OUR CHURCH. OUR FAMILY.</span>
@@ -299,7 +332,7 @@ function Login() {
             data: {
               first_name: String(form.get("first_name")).trim(),
               last_name: String(form.get("last_name")).trim(),
-              preferred_language: language,
+              preferred_language: storedLanguage(language),
             },
           },
         });
@@ -559,19 +592,24 @@ function ProtectedRoute({ children }: { children: ReactNode }) {
   return user ? <>{children}</> : <Navigate to="/login" replace />;
 }
 function MyVerse() {
-  const { language, profile } = useAuth();
+  const { language: preferredLanguage, profile } = useAuth();
+  const [chosenLanguage, setChosenLanguage] = useState<Language | null>(null);
   const [assignment, setAssignment] = useState<Assignment | null>(null),
     [busy, setBusy] = useState(true),
     [error, setError] = useState(""),
     [action, setAction] = useState(""),
     [exporting, setExporting] = useState(false);
+  const drawing = useRef(false);
   const card = useRef<HTMLDivElement>(null);
-  const translation = assignment?.translations_snapshot[language];
+  const language = normalizeLanguage(assignment?.language_code) || chosenLanguage || preferredLanguage;
+  const translation = getTranslation(assignment, language);
   async function load() {
     setBusy(true);
     setError("");
     try {
-      const { data, error } = await supabase!.rpc("assign_verse_2027");
+      // Reading the member's existing assignment must never create one.
+      const { data, error } = await supabase!.from("verse_assignments")
+        .select("*").eq("year", 2027).maybeSingle();
       if (error) throw error;
       setAssignment(data);
     } catch (e) {
@@ -583,6 +621,22 @@ function MyVerse() {
   useEffect(() => {
     void load();
   }, []);
+  async function draw() {
+    if (!chosenLanguage || drawing.current || assignment) return;
+    drawing.current = true;
+    setBusy(true);
+    setError("");
+    try {
+      const { data, error } = await supabase!.rpc("assign_verse_2027", { chosen_language: chosenLanguage });
+      if (error) throw error;
+      setAssignment(data);
+    } catch (e) {
+      setError(errorMessage(e));
+    } finally {
+      drawing.current = false;
+      setBusy(false);
+    }
+  }
   async function imageFile() {
     if (!card.current) throw new Error("Your verse is still loading.");
     return exportVerseCard(
@@ -643,22 +697,20 @@ function MyVerse() {
         </p>
       </div>
       <div className="verse-stage">
-        <LanguageSelector large />
         {busy ? (
           <div className="card-loading">
             <BookOpen />
-            <h2>Finding your verse…</h2>
+            <h2>{drawing.current ? "Drawing your verse…" : "Loading your verse…"}</h2>
             <p>A promise for the year ahead.</p>
           </div>
-        ) : error ? (
+        ) : error && !chosenLanguage ? (
           <div className="card-loading">
             <Notice error>{error}</Notice>
             <button className="button" onClick={() => void load()}>
               Try Again
             </button>
           </div>
-        ) : (
-          assignment && (
+        ) : assignment ? (
             <>
               <BibleVerseCard
                 ref={card}
@@ -666,7 +718,7 @@ function MyVerse() {
                 language={language}
               />
               <div className="assignment-note">
-                <LockKeyhole size={13} /> Your verse for 2027. Always yours.
+                <LockKeyhole size={13} /> {languages.find((l) => l.code === language)?.label} · Your verse and language for 2027. Always yours.
               </div>
               <div className="card-actions" aria-label="Verse card actions">
                 <button
@@ -694,7 +746,23 @@ function MyVerse() {
               </div>
               {action && <Notice>{action}</Notice>}
             </>
-          )
+        ) : (
+          <form className="language-choice" onSubmit={(event) => { event.preventDefault(); void draw(); }}>
+            <h2>Choose your verse language</h2>
+            <p>You can draw only once for 2027. Your language and verse will stay the same after you draw.</p>
+            <fieldset>
+              <legend>Bible language</legend>
+              {languages.map((option) => (
+                <label key={option.code} className={chosenLanguage === option.code ? "chosen" : ""}>
+                  <input type="radio" name="verse-language" value={option.code}
+                    checked={chosenLanguage === option.code} onChange={() => { setChosenLanguage(option.code); setError(""); }} required />
+                  <span lang={option.htmlLang}>{option.label}</span>
+                </label>
+              ))}
+            </fieldset>
+            {error && <Notice error>{error}</Notice>}
+            <button className="button" type="submit" disabled={!chosenLanguage}>Draw my verse <ArrowRight size={17} /></button>
+          </form>
         )}
       </div>
     </main>
@@ -702,15 +770,14 @@ function MyVerse() {
 }
 function SharedVerse() {
   const params = new URLSearchParams(useLocation().search);
-  const language = params.get("language");
+  const language = normalizeLanguage(params.get("language"));
   const text = params.get("text") || "";
   const highlight = params.get("highlight") || "";
   const reference = params.get("reference") || "";
   const source = params.get("source") || "";
   if (
     !languages.some((l) => l.code === language) ||
-    !text.trim() || text.length > 20000 || !highlight.trim() ||
-    !text.toLowerCase().includes(highlight.toLowerCase()) ||
+    !text.trim() || text.length > 20000 || !highlight.trim() || highlight.length > 200 ||
     !reference.trim() || !source.trim()
   ) {
     return <main className="simple-page"><h1>Verse link unavailable</h1><p>This shared verse link is incomplete.</p><Link className="button" to="/">Return home</Link></main>;
@@ -776,8 +843,6 @@ function Profile() {
           Email address
           <input value={profile?.email || ""} disabled />
         </label>
-        <label>Preferred language</label>
-        <LanguageSelector large />
         <button className="button full">
           Save Profile <Check size={16} />
         </button>
@@ -876,8 +941,10 @@ function Admin() {
       <section className="admin-panel">
         <h2>Verse catalog</h2>
         <p>
-          Upload approved, licensed scripture in English, Zomi, and Burmese.
-          Imports update the catalog; assigned cards remain unchanged.
+          Upload each language’s approved verse list separately. English,
+          Myanmar, and Zomi can have different references and excerpts.
+          Use a short emphasis title for the headline; it can summarize the verse.
+          Assigned cards remain unchanged.
         </p>
         <label className="button upload">
           <Upload size={18} />
@@ -897,6 +964,7 @@ function Admin() {
             <thead>
               <tr>
                 <th>Reference</th>
+                <th>Language</th>
                 <th>Verse ID</th>
                 <th>Assigned</th>
                 <th>Status</th>
@@ -907,25 +975,29 @@ function Admin() {
               {verses.map((v) => (
                 <tr key={v.id}>
                   <td>{v.reference}</td>
+                  <td>{languages.find((l) => l.code === v.language)?.label || "Retired merged list"}</td>
                   <td>{v.id}</td>
                   <td>{v.assigned_count}</td>
                   <td>
                     <button
                       className="status-button"
+                      disabled={!v.language}
                       onClick={() => void toggle(v.id, v.active)}
                     >
-                      {v.active ? "Active" : "Inactive"}
+                      {!v.language ? "Retired" : v.active ? "Active" : "Inactive"}
                     </button>
                   </td>
                   <td>
                     <button
                       className="subtle-link"
                       onClick={() => {
+                        setLang(normalizeLanguage(v.language) || "en");
                         setSample({
                           id: "preview",
                           verse_id: v.id,
                           reference_snapshot: v.reference,
                           year: 2027,
+                          language_code: normalizeLanguage(v.language) || undefined,
                           translations_snapshot: v.translations,
                         });
                         previewDialog.current?.showModal();
@@ -960,7 +1032,7 @@ function Admin() {
           </form>
         </div>
         <div className="language-tabs">
-          {languages.map((l) => (
+          {languages.filter((l) => !sample.language_code || l.code === sample.language_code).map((l) => (
             <button
               key={l.code}
               className={lang === l.code ? "selected" : ""}

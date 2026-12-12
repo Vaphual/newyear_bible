@@ -5,9 +5,9 @@ import assert from 'node:assert/strict';
 const cwd=new URL('..',import.meta.url).pathname.replace(/\/$/,'');
 const env=await readFile(cwd+'/.env','utf8');
 const host=new URL(env.match(/^VITE_SUPABASE_URL\s*=\s*["']?([^\s"']+)/m)[1]).hostname;
-const records=JSON.parse(await readFile(cwd+'/data/verses-import.json','utf8'));
+const records=JSON.parse(await readFile(cwd+'/tests/fixtures/language-verses.json','utf8'));
 const catalog=records.map(r=>({id:r.id,reference:r.reference,assigned_count:0,active:false,translations:Object.fromEntries(['en','zom','my'].map(l=>[l,{full_text:r[l+'_text'],highlighted_phrase:r[l+'_highlight'],reference:r[l+'_reference'],translation_source:r[l+'_source']}]))}));
-const assignment={id:'test-assignment',verse_id:records[0].id,reference_snapshot:records[0].reference,year:2027,translations_snapshot:catalog[0].translations};
+const assignment={id:'test-assignment',verse_id:records[0].id,reference_snapshot:records[0].reference,year:2027,language_code:'en',translations_snapshot:catalog[0].translations};
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH || (process.platform==='darwin' ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' : undefined),headless:true});
 try{
  const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -16,6 +16,7 @@ try{
   const url=route.request().url();let value={};
   if(url.includes('/auth/v1/user'))value={id:'22222222-2222-4222-8222-222222222222',email:'admin@example.com'};
   else if(url.includes('/profiles'))value={first_name:'Admin',last_name:'Test',preferred_language:'en'};
+  else if(url.includes('/rest/v1/verse_assignments'))value=assignment;
   else if(url.includes('/rpc/assign_verse_2027'))value=assignment;
   else if(url.includes('/rpc/is_admin'))value=true;
   else if(url.includes('/rpc/admin_stats'))value={total_verses:142};

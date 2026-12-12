@@ -1,0 +1,2643 @@
+{
+  "counts": {
+    "en": {
+      "document_entries": 157,
+      "importable": 157,
+      "missing_text": 0
+    },
+    "mm": {
+      "document_entries": 162,
+      "importable": 162,
+      "missing_text": 0
+    },
+    "zm": {
+      "document_entries": 159,
+      "importable": 144,
+      "missing_text": 15
+    }
+  },
+  "reference_differences": {
+    "mm": {
+      "only_in_this_language": [
+        {
+          "key": "GEN-026-004B",
+          "reference": "ကမ္ဘာဦး ၂၆:၄b"
+        },
+        {
+          "key": "GEN-028-014B",
+          "reference": "ကမ္ဘာဦး ၂၈:၁၄b"
+        },
+        {
+          "key": "EXO-033-019",
+          "reference": "ထွက်မြောက်ရာ ၃၃:၁၉"
+        },
+        {
+          "key": "DEU-008-009",
+          "reference": "တရားဟောရာ ၈:၉"
+        },
+        {
+          "key": "1CH-016-034",
+          "reference": "ရာဇဝင်ချုပ်ပထမစောင် ၁၆:၃၄"
+        },
+        {
+          "key": "PSA-032-008A",
+          "reference": "ဆာလံ ၃၂:၈a"
+        },
+        {
+          "key": "PSA-034-005",
+          "reference": "ဆာလံ ၃၄:၅"
+        },
+        {
+          "key": "PSA-037-003",
+          "reference": "ဆာလံ ၃၇:၃"
+        },
+        {
+          "key": "PSA-037-026",
+          "reference": "ဆာလံ ၃၇:၂၆"
+        },
+        {
+          "key": "PRO-003-023-024",
+          "reference": "သုတ္တံ ၃:၂၃–၂၄"
+        },
+        {
+          "key": "ISA-041-015",
+          "reference": "ဟေရှာယ ၄၁:၁၅"
+        },
+        {
+          "key": "ISA-042-006-007",
+          "reference": "ဟေရှာယ ၄၂:၆–၇"
+        },
+        {
+          "key": "ISA-044-003B",
+          "reference": "ဟေရှာယ ၄၄:၃b"
+        },
+        {
+          "key": "ISA-060-002B",
+          "reference": "ဟေရှာယ ၆၀:၂b"
+        },
+        {
+          "key": "ISA-060-018B",
+          "reference": "ဟေရှာယ ၆၀:၁၈b"
+        },
+        {
+          "key": "ISA-060-019B",
+          "reference": "ဟေရှာယ ၆၀:၁၉b"
+        }
+      ],
+      "english_references_not_in_this_language": [
+        {
+          "key": "GEN-026-004",
+          "reference": "Genesis 26:4"
+        },
+        {
+          "key": "GEN-028-014",
+          "reference": "Genesis 28:14"
+        },
+        {
+          "key": "EXO-033-019A",
+          "reference": "Exodus 33:19a"
+        },
+        {
+          "key": "DEU-008-008-009",
+          "reference": "Deuteronomy 8:8-9"
+        },
+        {
+          "key": "PSA-032-008",
+          "reference": "Psalm 32:8"
+        },
+        {
+          "key": "PRO-003-023",
+          "reference": "Proverbs 3:23"
+        },
+        {
+          "key": "ISA-042-006",
+          "reference": "Isaiah 42:6"
+        },
+        {
+          "key": "ISA-044-003",
+          "reference": "Isaiah 44:3"
+        },
+        {
+          "key": "ISA-060-002",
+          "reference": "Isaiah 60:2"
+        },
+        {
+          "key": "ISA-060-018",
+          "reference": "Isaiah 60:18"
+        },
+        {
+          "key": "ISA-060-019",
+          "reference": "Isaiah 60:19"
+        }
+      ]
+    },
+    "zm": {
+      "only_in_this_language": [
+        {
+          "key": "GEN-026-004B",
+          "reference": "Piancilna 26:4b"
+        },
+        {
+          "key": "GEN-028-014B",
+          "reference": "Piancilna 28:14b"
+        },
+        {
+          "key": "LEV-020-024A",
+          "reference": "Siampilaibu 20:24a"
+        },
+        {
+          "key": "DEU-008-009",
+          "reference": "Thuhilhkikna 8:9"
+        },
+        {
+          "key": "1CH-016-034",
+          "reference": "1-Khang 16:34"
+        },
+        {
+          "key": "PSA-037-034A",
+          "reference": "Late 37:34a"
+        },
+        {
+          "key": "ISA-041-015",
+          "reference": "Isaiah 41:15"
+        },
+        {
+          "key": "ISA-058-011B",
+          "reference": "Isaiah 58:11b"
+        },
+        {
+          "key": "ISA-060-019B",
+          "reference": "Isaiah 60:19b"
+        },
+        {
+          "key": "ISA-065-022B",
+          "reference": "Isaiah 65:22b"
+        }
+      ],
+      "english_references_not_in_this_language": [
+        {
+          "key": "GEN-026-004",
+          "reference": "Genesis 26:4"
+        },
+        {
+          "key": "GEN-028-014",
+          "reference": "Genesis 28:14"
+        },
+        {
+          "key": "LEV-020-024",
+          "reference": "Leviticus 20:24"
+        },
+        {
+          "key": "DEU-008-008-009",
+          "reference": "Deuteronomy 8:8-9"
+        },
+        {
+          "key": "PSA-037-034",
+          "reference": "Psalm 37:34"
+        },
+        {
+          "key": "ISA-058-011",
+          "reference": "Isaiah 58:11"
+        },
+        {
+          "key": "ISA-060-019",
+          "reference": "Isaiah 60:19"
+        },
+        {
+          "key": "ISA-065-022",
+          "reference": "Isaiah 65:22"
+        }
+      ]
+    }
+  },
+  "missing_text": [
+    {
+      "language": "zm",
+      "source_row": "13",
+      "reference": "Paikhiatna 23:26",
+      "headline": "Na gam sungah nau sia le cing om lo ding hi",
+      "reason": "Verse text not supplied in document"
+    },
+    {
+      "language": "zm",
+      "source_row": "54",
+      "reference": "Late 37:5",
+      "headline": "Na lampi Topa tungah ap in",
+      "reason": "Verse text not supplied in document"
+    },
+    {
+      "language": "zm",
+      "source_row": "59",
+      "reference": "Late 81:10",
+      "headline": "Kei pen Topa na Pasian ka hi",
+      "reason": "Verse text not supplied in document"
+    },
+    {
+      "language": "zm",
+      "source_row": "61",
+      "reference": "Late 89:21",
+      "headline": "Ka khut in amah panpih ding hi",
+      "reason": "Verse text not supplied in document"
+    },
+    {
+      "language": "zm",
+      "source_row": "70",
+      "reference": "Late 103:13",
+      "headline": "Pa bangin hehpih hi",
+      "reason": "Verse text not supplied in document"
+    },
+    {
+      "language": "zm",
+      "source_row": "73",
+      "reference": "Late 121:3",
+      "headline": "Na khe pal sak lo ding hi",
+      "reason": "Verse text not supplied in document"
+    },
+    {
+      "language": "zm",
+      "source_row": "118",
+      "reference": "Isaiah 60:20",
+      "headline": "Na ni tum nawn lo ding hi",
+      "reason": "Verse text not supplied in document"
+    },
+    {
+      "language": "zm",
+      "source_row": "123",
+      "reference": "Jeremiah 15:20",
+      "headline": "Sik-ai kulhpi bangin hong kip sak ding hi",
+      "reason": "Verse text not supplied in document"
+    },
+    {
+      "language": "zm",
+      "source_row": "126",
+      "reference": "Jeremiah 31:3",
+      "headline": "Tawntung itna tawh nang hong it hi",
+      "reason": "Verse text not supplied in document"
+    },
+    {
+      "language": "zm",
+      "source_row": "128",
+      "reference": "Jeremiah 33:3",
+      "headline": "Kei hong sam in, kong dawng ding hi",
+      "reason": "Verse text not supplied in document"
+    },
+    {
+      "language": "zm",
+      "source_row": "135",
+      "reference": "Matthai 11:28",
+      "headline": "A gim le a vangik pua mite, kei kiang hong pai un",
+      "reason": "Verse text not supplied in document"
+    },
+    {
+      "language": "zm",
+      "source_row": "138",
+      "reference": "Mark 11:24",
+      "headline": "Na nget khempeuh ngahzo dingin um un",
+      "reason": "Verse text not supplied in document"
+    },
+    {
+      "language": "zm",
+      "source_row": "139",
+      "reference": "Luke 11:9",
+      "headline": "Ngen un, kipia ding hi",
+      "reason": "Verse text not supplied in document"
+    },
+    {
+      "language": "zm",
+      "source_row": "144",
+      "reference": "Johan 14:13",
+      "headline": "Ka min tawh na nget peuhmah ka hih ding hi",
+      "reason": "Verse text not supplied in document"
+    },
+    {
+      "language": "zm",
+      "source_row": "150",
+      "reference": "1-Korin 2:9",
+      "headline": "Pasian in a bawlsak nate",
+      "reason": "Verse text not supplied in document"
+    }
+  ],
+  "emphasis_titles": [
+    {
+      "language": "en",
+      "reference": "Genesis 12:2",
+      "title": "A Great Nation"
+    },
+    {
+      "language": "en",
+      "reference": "Genesis 12:3",
+      "title": "Blessed to Be a Blessing"
+    },
+    {
+      "language": "en",
+      "reference": "Genesis 15:1b",
+      "title": "I Am Your Shield"
+    },
+    {
+      "language": "en",
+      "reference": "Genesis 17:2",
+      "title": "My Covenant with You"
+    },
+    {
+      "language": "en",
+      "reference": "Genesis 17:6",
+      "title": "Be Very Fruitful"
+    },
+    {
+      "language": "en",
+      "reference": "Genesis 17:7",
+      "title": "An Everlasting Covenant"
+    },
+    {
+      "language": "en",
+      "reference": "Genesis 26:4",
+      "title": "As Numerous as the Stars"
+    },
+    {
+      "language": "en",
+      "reference": "Genesis 28:14",
+      "title": "Blessed Generations"
+    },
+    {
+      "language": "en",
+      "reference": "Genesis 35:11",
+      "title": "Be Fruitful and Increase"
+    },
+    {
+      "language": "en",
+      "reference": "Exodus 14:14",
+      "title": "The Lord Will Fight for You"
+    },
+    {
+      "language": "en",
+      "reference": "Exodus 23:20",
+      "title": "An Angel Ahead of You"
+    },
+    {
+      "language": "en",
+      "reference": "Exodus 23:25",
+      "title": "I Will Take Away Sickness"
+    },
+    {
+      "language": "en",
+      "reference": "Exodus 23:26",
+      "title": "A Full Life Span"
+    },
+    {
+      "language": "en",
+      "reference": "Exodus 33:19a",
+      "title": "All My Goodness"
+    },
+    {
+      "language": "en",
+      "reference": "Leviticus 20:24",
+      "title": "Milk and Honey"
+    },
+    {
+      "language": "en",
+      "reference": "Leviticus 26:9",
+      "title": "I Will Look on You with Favor"
+    },
+    {
+      "language": "en",
+      "reference": "Leviticus 26:10",
+      "title": "Make Room for the New"
+    },
+    {
+      "language": "en",
+      "reference": "Leviticus 26:12",
+      "title": "You Will Be My People"
+    },
+    {
+      "language": "en",
+      "reference": "Deuteronomy 7:6",
+      "title": "His Treasured Possession"
+    },
+    {
+      "language": "en",
+      "reference": "Deuteronomy 7:13",
+      "title": "He Will Love and Bless You"
+    },
+    {
+      "language": "en",
+      "reference": "Deuteronomy 7:14",
+      "title": "Blessed Above All"
+    },
+    {
+      "language": "en",
+      "reference": "Deuteronomy 7:15",
+      "title": "Free from Every Disease"
+    },
+    {
+      "language": "en",
+      "reference": "Deuteronomy 8:8-9",
+      "title": "You Will Lack Nothing"
+    },
+    {
+      "language": "en",
+      "reference": "Deuteronomy 15:6",
+      "title": "You Will Lend and Not Borrow"
+    },
+    {
+      "language": "en",
+      "reference": "Deuteronomy 28:3",
+      "title": "Blessed in City and Country"
+    },
+    {
+      "language": "en",
+      "reference": "Deuteronomy 28:4",
+      "title": "The Fruit of Your Womb"
+    },
+    {
+      "language": "en",
+      "reference": "Deuteronomy 28:5",
+      "title": "Your Basket Will Be Blessed"
+    },
+    {
+      "language": "en",
+      "reference": "Deuteronomy 28:6",
+      "title": "Blessed Coming and Going"
+    },
+    {
+      "language": "en",
+      "reference": "Deuteronomy 28:7",
+      "title": "Your Enemies Will Be Defeated"
+    },
+    {
+      "language": "en",
+      "reference": "Deuteronomy 28:8",
+      "title": "Blessed in All You Do"
+    },
+    {
+      "language": "en",
+      "reference": "Deuteronomy 28:10",
+      "title": "Called by His Name"
+    },
+    {
+      "language": "en",
+      "reference": "Deuteronomy 28:11",
+      "title": "Abundant Prosperity"
+    },
+    {
+      "language": "en",
+      "reference": "Deuteronomy 31:6",
+      "title": "Be Strong and Courageous"
+    },
+    {
+      "language": "en",
+      "reference": "Deuteronomy 31:8",
+      "title": "The Lord Goes Before You"
+    },
+    {
+      "language": "en",
+      "reference": "Deuteronomy 33:27",
+      "title": "Everlasting Arms"
+    },
+    {
+      "language": "en",
+      "reference": "Joshua 1:5",
+      "title": "I Will Never Leave You"
+    },
+    {
+      "language": "en",
+      "reference": "Joshua 1:9",
+      "title": "God Is with You Wherever You Go"
+    },
+    {
+      "language": "en",
+      "reference": "Joshua 23:5",
+      "title": "The Lord Will Drive Them Out"
+    },
+    {
+      "language": "en",
+      "reference": "1 Chronicles 17:8",
+      "title": "I Have Been with You"
+    },
+    {
+      "language": "en",
+      "reference": "Job 8:7",
+      "title": "A Greater Ending"
+    },
+    {
+      "language": "en",
+      "reference": "Job 11:16",
+      "title": "Trouble Like Waters Gone By"
+    },
+    {
+      "language": "en",
+      "reference": "Job 11:17",
+      "title": "Brighter Than Noonday"
+    },
+    {
+      "language": "en",
+      "reference": "Job 11:18",
+      "title": "There Is Hope"
+    },
+    {
+      "language": "en",
+      "reference": "Job 11:19",
+      "title": "Rest without Fear"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 2:8",
+      "title": "The Nations Your Inheritance"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 20:4",
+      "title": "The Desire of Your Heart"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 27:14",
+      "title": "Wait for the Lord"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 29:11",
+      "title": "Strength and Peace"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 32:8",
+      "title": "I Will Teach You"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 34:7",
+      "title": "The Angel of the Lord"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 34:10",
+      "title": "Lack No Good Thing"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 37:4",
+      "title": "Delight in the Lord"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 37:5",
+      "title": "Commit Your Way"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 37:6",
+      "title": "Shine Like the Dawn"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 37:18",
+      "title": "An Enduring Inheritance"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 37:34",
+      "title": "Hope in the Lord"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 55:22",
+      "title": "He Will Sustain You"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 81:10",
+      "title": "Open Wide Your Mouth"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 81:16",
+      "title": "Honey from the Rock"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 89:21",
+      "title": "My Hand Will Sustain Him"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 89:22",
+      "title": "The Enemy Will Not Prevail"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 89:23",
+      "title": "Victory over Adversaries"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 89:24",
+      "title": "My Faithful Love"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 89:28",
+      "title": "My Covenant Will Never Fail"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 91:4",
+      "title": "Under His Wings"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 91:11",
+      "title": "Guarded in All Your Ways"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 91:16",
+      "title": "Long Life and Salvation"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 103:5",
+      "title": "Renewed Like the Eagle"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 103:13",
+      "title": "A Father's Compassion"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 115:14",
+      "title": "May You Flourish"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 115:15",
+      "title": "Blessed by the Creator"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 121:3",
+      "title": "He Will Not Let Your Foot Slip"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 121:5",
+      "title": "The Lord Watches over You"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 121:6",
+      "title": "Protected Day and Night"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 121:7",
+      "title": "Kept from All Harm"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 121:8",
+      "title": "Now and Forevermore"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 126:3",
+      "title": "Great Things for Us"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 128:2",
+      "title": "The Fruit of Your Labor"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 128:5",
+      "title": "Blessed from Zion"
+    },
+    {
+      "language": "en",
+      "reference": "Psalm 145:9",
+      "title": "The Lord Is Good to All"
+    },
+    {
+      "language": "en",
+      "reference": "Proverbs 3:23",
+      "title": "Go on Your Way in Safety"
+    },
+    {
+      "language": "en",
+      "reference": "Proverbs 3:26",
+      "title": "The Lord at Your Side"
+    },
+    {
+      "language": "en",
+      "reference": "Proverbs 8:17",
+      "title": "Those Who Seek Me Find Me"
+    },
+    {
+      "language": "en",
+      "reference": "Proverbs 8:19",
+      "title": "Better Than Fine Gold"
+    },
+    {
+      "language": "en",
+      "reference": "Proverbs 8:21",
+      "title": "A Rich Inheritance"
+    },
+    {
+      "language": "en",
+      "reference": "Proverbs 9:11",
+      "title": "Years Added to Your Life"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 30:21",
+      "title": "This Is the Way"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 40:31",
+      "title": "Renew Your Strength"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 41:10",
+      "title": "I Will Strengthen You"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 41:11",
+      "title": "Your Opponents Will Perish"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 41:12",
+      "title": "Your Enemies Will Be as Nothing"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 41:13",
+      "title": "Do Not Fear; I Will Help You"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 42:6",
+      "title": "Called in Righteousness"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 43:2",
+      "title": "Through the Waters"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 43:19",
+      "title": "A New Thing"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 44:3",
+      "title": "I Will Pour Out My Spirit"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 45:2",
+      "title": "I Will Go Before You"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 49:15",
+      "title": "I Will Not Forget You"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 49:16",
+      "title": "Engraved on My Hands"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 54:2",
+      "title": "Enlarge Your Tent"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 54:3",
+      "title": "Spread Out"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 54:10",
+      "title": "Unfailing Love"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 54:13",
+      "title": "Great Will Be Their Peace"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 54:14",
+      "title": "Established in Righteousness"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 54:15",
+      "title": "Your Attackers Will Surrender"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 54:17",
+      "title": "No Weapon Will Prevail"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 55:5",
+      "title": "Endowed with Splendor"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 58:11",
+      "title": "The Lord Will Guide You"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 58:12",
+      "title": "Rebuild the Ancient Ruins"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 60:1",
+      "title": "Arise and Shine"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 60:2",
+      "title": "His Glory Appears over You"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 60:3",
+      "title": "Nations Will Come to Your Light"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 60:5",
+      "title": "Radiant with Joy"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 60:18",
+      "title": "Walls of Salvation"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 60:19",
+      "title": "Your Everlasting Light"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 60:20",
+      "title": "Your Sorrow Will End"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 62:3",
+      "title": "A Crown of Splendor"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 65:22",
+      "title": "Enjoy the Work of Your Hands"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 65:23",
+      "title": "Not Labor in Vain"
+    },
+    {
+      "language": "en",
+      "reference": "Isaiah 65:24",
+      "title": "Before They Call, I Will Answer"
+    },
+    {
+      "language": "en",
+      "reference": "Jeremiah 15:20",
+      "title": "I Am with You to Rescue You"
+    },
+    {
+      "language": "en",
+      "reference": "Jeremiah 17:7",
+      "title": "Blessed Is the One Who Trusts"
+    },
+    {
+      "language": "en",
+      "reference": "Jeremiah 29:11",
+      "title": "Hope and a Future"
+    },
+    {
+      "language": "en",
+      "reference": "Jeremiah 31:3",
+      "title": "Everlasting Love"
+    },
+    {
+      "language": "en",
+      "reference": "Jeremiah 32:40",
+      "title": "I Will Never Stop Doing Good"
+    },
+    {
+      "language": "en",
+      "reference": "Jeremiah 33:3",
+      "title": "Call to Me"
+    },
+    {
+      "language": "en",
+      "reference": "Lamentations 3:25",
+      "title": "The Lord Is Good to Those Who Hope"
+    },
+    {
+      "language": "en",
+      "reference": "Ezekiel 34:26",
+      "title": "Showers of Blessing"
+    },
+    {
+      "language": "en",
+      "reference": "Nahum 1:7",
+      "title": "A Refuge in Trouble"
+    },
+    {
+      "language": "en",
+      "reference": "Zephaniah 3:17",
+      "title": "The Mighty Warrior Who Saves"
+    },
+    {
+      "language": "en",
+      "reference": "Matthew 6:33",
+      "title": "Seek First His Kingdom"
+    },
+    {
+      "language": "en",
+      "reference": "Matthew 7:7",
+      "title": "Ask, Seek, Knock"
+    },
+    {
+      "language": "en",
+      "reference": "Matthew 11:28",
+      "title": "I Will Give You Rest"
+    },
+    {
+      "language": "en",
+      "reference": "Matthew 19:26",
+      "title": "All Things Are Possible"
+    },
+    {
+      "language": "en",
+      "reference": "Matthew 21:22",
+      "title": "Believe and Receive"
+    },
+    {
+      "language": "en",
+      "reference": "Mark 11:24",
+      "title": "Believe You Have Received"
+    },
+    {
+      "language": "en",
+      "reference": "Luke 11:9",
+      "title": "The Door Will Be Opened"
+    },
+    {
+      "language": "en",
+      "reference": "Luke 12:7",
+      "title": "Worth More Than Sparrows"
+    },
+    {
+      "language": "en",
+      "reference": "John 1:16",
+      "title": "Grace upon Grace"
+    },
+    {
+      "language": "en",
+      "reference": "John 11:40",
+      "title": "See the Glory of God"
+    },
+    {
+      "language": "en",
+      "reference": "John 14:1",
+      "title": "Do Not Let Your Hearts Be Troubled"
+    },
+    {
+      "language": "en",
+      "reference": "John 14:13",
+      "title": "Ask in My Name"
+    },
+    {
+      "language": "en",
+      "reference": "John 14:27",
+      "title": "My Peace I Give You"
+    },
+    {
+      "language": "en",
+      "reference": "John 15:7",
+      "title": "Remain in Me"
+    },
+    {
+      "language": "en",
+      "reference": "Acts 16:31",
+      "title": "You and Your Household"
+    },
+    {
+      "language": "en",
+      "reference": "Romans 8:28",
+      "title": "God Works for Good"
+    },
+    {
+      "language": "en",
+      "reference": "Romans 8:32",
+      "title": "Graciously Give Us All Things"
+    },
+    {
+      "language": "en",
+      "reference": "1 Corinthians 2:9",
+      "title": "What God Has Prepared"
+    },
+    {
+      "language": "en",
+      "reference": "2 Corinthians 6:18",
+      "title": "I Will Be a Father to You"
+    },
+    {
+      "language": "en",
+      "reference": "2 Corinthians 9:10",
+      "title": "A Harvest of Righteousness"
+    },
+    {
+      "language": "en",
+      "reference": "Ephesians 2:10",
+      "title": "God's Handiwork"
+    },
+    {
+      "language": "en",
+      "reference": "Philippians 4:6",
+      "title": "Do Not Be Anxious"
+    },
+    {
+      "language": "en",
+      "reference": "Philippians 4:7",
+      "title": "Peace Beyond Understanding"
+    },
+    {
+      "language": "en",
+      "reference": "Philippians 4:19",
+      "title": "God Will Meet All Your Needs"
+    },
+    {
+      "language": "en",
+      "reference": "2 Thessalonians 3:3",
+      "title": "The Lord Is Faithful"
+    },
+    {
+      "language": "en",
+      "reference": "Hebrews 10:23",
+      "title": "Hold on to Hope"
+    },
+    {
+      "language": "en",
+      "reference": "1 Peter 2:9",
+      "title": "A Chosen People"
+    },
+    {
+      "language": "mm",
+      "reference": "ကမ္ဘာဦး ၁၂:၂",
+      "title": "ကြီးမြတ်သောလူမျိုး ဖြစ်စေမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ကမ္ဘာဦး ၁၂:၃",
+      "title": "သင့်ကို ကောင်းချီးပေးသူတို့ကို ကောင်းချီးပေးမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ကမ္ဘာဦး ၁၅:၁b",
+      "title": "မကြောက်နှင့်၊ ငါသည် သင်၏ဒိုင်းလွှားဖြစ်၏"
+    },
+    {
+      "language": "mm",
+      "reference": "ကမ္ဘာဦး ၁၇:၂",
+      "title": "သင်နှင့် ငါ၏ပဋိညာဉ်ကို တည်စေမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ကမ္ဘာဦး ၁၇:၆",
+      "title": "အလွန်ပွားများစေမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ကမ္ဘာဦး ၁၇:၇",
+      "title": "ထာဝရပဋိညာဉ်"
+    },
+    {
+      "language": "mm",
+      "reference": "ကမ္ဘာဦး ၂၆:၄b",
+      "title": "သင့်အမျိုးအနွယ်အားဖြင့် လူမျိုးအပေါင်းတို့ ကောင်းချီးခံရမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ကမ္ဘာဦး ၂၈:၁၄b",
+      "title": "သင်နှင့် သင့်အမျိုးအနွယ်အားဖြင့် လူမျိုးအပေါင်းတို့ ကောင်းချီးခံရမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ကမ္ဘာဦး ၃၅:၁၁",
+      "title": "ငါသည် အနန္တတန်ခိုးရှင် ဘုရားသခင်ဖြစ်၏"
+    },
+    {
+      "language": "mm",
+      "reference": "ထွက်မြောက်ရာ ၁၄:၁၄",
+      "title": "ထာဝရဘုရားသည် သင့်အဖို့ တိုက်ခိုက်မည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ထွက်မြောက်ရာ ၂၃:၂၀",
+      "title": "သင့်ကို စောင့်ရှောက်ရန် ကောင်းကင်တမန်ကို စေလွှတ်မည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ထွက်မြောက်ရာ ၂၃:၂၅",
+      "title": "ထာဝရဘုရားကို ဝတ်ပြုလော့"
+    },
+    {
+      "language": "mm",
+      "reference": "ထွက်မြောက်ရာ ၂၃:၂၆",
+      "title": "သားပျက်ခြင်းနှင့် မြုံခြင်း မရှိရ"
+    },
+    {
+      "language": "mm",
+      "reference": "ထွက်မြောက်ရာ ၃၃:၁၉",
+      "title": "ငါ၏ကောင်းမြတ်ခြင်းကို ပြမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဝတ်ပြုရာ ၂၀:၂၄",
+      "title": "ထိုပြည်ကို အမွေခံရမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဝတ်ပြုရာ ၂၆:၉",
+      "title": "မျက်နှာသာပေး၍ ပွားများစေမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဝတ်ပြုရာ ၂၆:၁၀",
+      "title": "စပါးဟောင်းကို ဆက်လက်စားရမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဝတ်ပြုရာ ၂၆:၁၂",
+      "title": "သင်တို့အလယ်၌ ငါကျင်လည်မည်"
+    },
+    {
+      "language": "mm",
+      "reference": "တရားဟောရာ ၇:၆",
+      "title": "ထာဝရဘုရား၏ သန့်ရှင်းသောလူမျိုး"
+    },
+    {
+      "language": "mm",
+      "reference": "တရားဟောရာ ၇:၁၃",
+      "title": "ချစ်၍ ကောင်းချီးပေးပြီး ပွားများစေမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "တရားဟောရာ ၇:၁၄",
+      "title": "အခြားလူမျိုးများထက် ကောင်းချီးခံစားရမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "တရားဟောရာ ၇:၁၅",
+      "title": "ရောဂါအပေါင်းမှ ကင်းဝေးစေမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "တရားဟောရာ ၈:၉",
+      "title": "ဘာမျှမချို့တဲ့သောပြည်"
+    },
+    {
+      "language": "mm",
+      "reference": "တရားဟောရာ ၁၅:၆",
+      "title": "ကတိတော်အတိုင်း ကောင်းချီးပေးမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "တရားဟောရာ ၂၈:၃",
+      "title": "မြို့၌လည်း လယ်၌လည်း ကောင်းချီးခံစားရမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "တရားဟောရာ ၂၈:၄",
+      "title": "သင်၏သားသမီးများ ကောင်းချီးခံရမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "တရားဟောရာ ၂၈:၅",
+      "title": "သင့်တောင်းနှင့် မုန့်နယ်ခွက် ကောင်းချီးခံရမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "တရားဟောရာ ၂၈:၆",
+      "title": "ဝင်သောအခါ ထွက်သောအခါ ကောင်းချီးခံရမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "တရားဟောရာ ၂၈:၇",
+      "title": "ရန်သူတို့ကို အောင်နိုင်မည်"
+    },
+    {
+      "language": "mm",
+      "reference": "တရားဟောရာ ၂၈:၈",
+      "title": "သင့်ကျီများနှင့် လုပ်ဆောင်မှုများ ကောင်းချီးခံရမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "တရားဟောရာ ၂၈:၁၀",
+      "title": "သင်သည် ထာဝရဘုရား၏လူဖြစ်ကြောင်း သိမြင်ကြမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "တရားဟောရာ ၂၈:၁၁",
+      "title": "များစွာ ကြွယ်ဝစေမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "တရားဟောရာ ၃၁:၆",
+      "title": "အားယူ၍ ရဲရင့်လော့"
+    },
+    {
+      "language": "mm",
+      "reference": "တရားဟောရာ ၃၁:၈",
+      "title": "ထာဝရဘုရားသည် သင့်ရှေ့၌ ကြွသွားမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "တရားဟောရာ ၃၃:၂၇",
+      "title": "ထာဝရဘုရားသည် သင်၏ခိုလှုံရာ"
+    },
+    {
+      "language": "mm",
+      "reference": "ယောရှု ၁:၅",
+      "title": "သင့်ကို မည်သူမျှ မဆီးတားနိုင်"
+    },
+    {
+      "language": "mm",
+      "reference": "ယောရှု ၁:၉",
+      "title": "အားယူ၍ ရဲရင့်လော့"
+    },
+    {
+      "language": "mm",
+      "reference": "ယောရှု ၂၃:၅",
+      "title": "ထာဝရဘုရားသည် ရန်သူတို့ကို နှင်ထုတ်မည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ရာဇဝင်ချုပ်ပထမစောင် ၁၆:၃၄",
+      "title": "ထာဝရဘုရား၏ ကရုဏာတော် အစဉ်အမြဲတည်၏"
+    },
+    {
+      "language": "mm",
+      "reference": "၁ ရာဇဝင်ချုပ် ၁၇:၈",
+      "title": "သွားလေရာ ငါသည် သင်နှင့်အတူရှိခဲ့၏"
+    },
+    {
+      "language": "mm",
+      "reference": "ယောဘ ၈:၇",
+      "title": "နောက်ဆုံး၌ အလွန်ကြီးပွားမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ယောဘ ၁၁:၁၆",
+      "title": "ဒုက္ခကို မေ့လျော့ရမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ယောဘ ၁၁:၁၇",
+      "title": "အသက်တာသည် မွန်းတည့်ချိန်ထက် တောက်ပမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ယောဘ ၁၁:၁၈",
+      "title": "မျှော်လင့်ခြင်းရှိ၍ လုံခြုံမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ယောဘ ၁၁:၁၉",
+      "title": "ကြောက်ရွံ့ခြင်းမရှိဘဲ အိပ်စက်ရမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၂:၈",
+      "title": "လူမျိုးတို့ကို အမွေပေးမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၂၀:၄",
+      "title": "စိတ်နှလုံးအလိုဆန္ဒ ပြည့်စုံပါစေ"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၂၇:၁၄",
+      "title": "ထာဝရဘုရားကို မျှော်လင့်လော့"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၂၉:၁၁",
+      "title": "ထာဝရဘုရားသည် မိမိလူတို့ကို ခွန်အားပေး၏"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၃၂:၈a",
+      "title": "သွားရမည့်လမ်းကို သွန်သင်မည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၃၄:၅",
+      "title": "ထာဝရဘုရားကို မျှော်ကြည့်၍ အလင်းရမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၃၄:၇",
+      "title": "ထာဝရဘုရား၏ ကောင်းကင်တမန် စောင့်ရှောက်၏"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၃၄:၁၀",
+      "title": "ထာဝရဘုရားကို ရှာသောသူသည် ကောင်းသောအရာ မချို့တဲ့ရ"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၃၇:၃",
+      "title": "ထာဝရဘုရားကို ခိုလှုံ၍ ကောင်းသောအကျင့်ကို ကျင့်လော့"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၃၇:၄",
+      "title": "ထာဝရဘုရား၌ မွေ့လျော်လော့"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၃၇:၅",
+      "title": "သင့်လမ်းကို ထာဝရဘုရားထံ အပ်နှံလော့"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၃၇:၆",
+      "title": "သင်၏ဖြောင့်မတ်ခြင်းကို အရုဏ်ကဲ့သို့ တောက်ပစေမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၃၇:၁၈",
+      "title": "ဖြောင့်မတ်သူတို့ကို ထာဝရဘုရား စောင့်ရှောက်၏"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၃၇:၂၆",
+      "title": "သားမြေးတို့သည် ကောင်းချီးမင်္ဂလာခံရမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၃၇:၃၄",
+      "title": "ထာဝရဘုရားကို မျှော်လင့်၍ လမ်းတော်ကို လိုက်လော့"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၅၅:၂၂",
+      "title": "သင်၏ဝန်ကို ထာဝရဘုရားထံ အပ်လော့"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၈၁:၁၀",
+      "title": "ငါသည် သင်၏ဘုရားသခင် ထာဝရဘုရားဖြစ်၏"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၈၁:၁၆",
+      "title": "အကောင်းဆုံးဂျုံနှင့် ကျွေးမွေးမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၈၉:၂၁",
+      "title": "ငါ၏လက်သည် သူ့ကို ထောက်မမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၈၉:၂၂",
+      "title": "ရန်သူသည် သူ့ကို မနိုင်ရ"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၈၉:၂၃",
+      "title": "သူ၏ရန်သူတို့ကို ချေမှုန်းမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၈၉:၂၄",
+      "title": "ငါ၏သစ္စာရှိသောမေတ္တာသည် သူနှင့်အတူရှိမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၈၉:၂၈",
+      "title": "ငါ၏မေတ္တာ ထာဝရတည်မည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၉၁:၄",
+      "title": "အတောင်တော်အောက်၌ ခိုလှုံရာ"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၉၁:၁၁",
+      "title": "ကောင်းကင်တမန်တို့ စောင့်ရှောက်မည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၉၁:၁၆",
+      "title": "အသက်ရှည်ခြင်းနှင့် ပြည့်ဝစေမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၁၀၃:၅",
+      "title": "ကောင်းသောအရာများဖြင့် ပြည့်ဝစေ၏"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၁၀၃:၁၃",
+      "title": "ဖခင်ကဲ့သို့ သနားတော်မူ၏"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၁၁၅:၁၄",
+      "title": "သင်နှင့် သားသမီးတို့ ပွားများပါစေ"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၁၁၅:၁၅",
+      "title": "ဖန်ဆင်းရှင်ထံမှ ကောင်းချီး"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၁၂၁:၃",
+      "title": "သင့်ခြေကို ချော်စေမည်မဟုတ်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၁၂၁:၅",
+      "title": "ထာဝရဘုရားသည် သင့်ကို စောင့်ရှောက်၏"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၁၂၁:၆",
+      "title": "နေ့ည ဘေးမသင့်ရ"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၁၂၁:၇",
+      "title": "ဘေးအပေါင်းမှ ကာကွယ်မည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၁၂၁:၈",
+      "title": "ဝင်ထွက်သမျှ စောင့်ရှောက်မည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၁၂၆:၃",
+      "title": "ထာဝရဘုရားသည် ငါတို့အဖို့ ကြီးမြတ်သောအမှု ပြုတော်မူပြီ"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၁၂၈:၂",
+      "title": "လုပ်အား၏အသီးကို စားရမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၁၂၈:၅",
+      "title": "ဇိအုန်တောင်မှ ကောင်းချီးပေးပါစေ"
+    },
+    {
+      "language": "mm",
+      "reference": "ဆာလံ ၁၄၅:၉",
+      "title": "ထာဝရဘုရားသည် လူအပေါင်းတို့အား ကောင်းမြတ်တော်မူ၏"
+    },
+    {
+      "language": "mm",
+      "reference": "သုတ္တံ ၃:၂၃–၂၄",
+      "title": "လုံခြုံစွာ လျှောက်လှမ်းရမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "သုတ္တံ ၃:၂၆",
+      "title": "ထာဝရဘုရားသည် သင့်ဘက်၌ ရှိမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "သုတ္တံ ၈:၁၇",
+      "title": "ငါ့ကို ချစ်သောသူတို့ကို ငါချစ်၏"
+    },
+    {
+      "language": "mm",
+      "reference": "သုတ္တံ ၈:၁၉",
+      "title": "ငါ၏အသီးသည် ရွှေစင်ထက် သာ၍ကောင်း၏"
+    },
+    {
+      "language": "mm",
+      "reference": "သုတ္တံ ၈:၂၁",
+      "title": "ကြွယ်ဝသောအမွေကို ပေးမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "သုတ္တံ ၉:၁၁",
+      "title": "ပညာအားဖြင့် အသက်ရှည်မည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၃၀:၂၁",
+      "title": "ဤလမ်းသည် သင်သွားရမည့်လမ်းဖြစ်၏"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၄၀:၃၁",
+      "title": "ခွန်အားအသစ် ရရှိမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၄၁:၁၀",
+      "title": "မကြောက်နှင့်၊ ငါသည် သင်နှင့်အတူရှိ၏"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၄၁:၁၁",
+      "title": "ရန်သူတို့ အရှက်ကွဲမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၄၁:၁၂",
+      "title": "ရန်သူတို့ကို ရှာသော်လည်း မတွေ့ရ"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၄၁:၁၃",
+      "title": "သင်၏လက်ကို ကိုင်ထားတော်မူ၏"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၄၁:၁၅",
+      "title": "တောင်ကြီးတို့ကို နယ်၍ ညက်စေမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၄၂:၆–၇",
+      "title": "ဖြောင့်မတ်ခြင်း၌ သင့်ကို ခေါ်တော်မူပြီ"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၄၃:၂",
+      "title": "ရေကိုဖြတ်သန်းသောအခါ ငါသည် သင်နှင့်အတူရှိမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၄၃:၁၉",
+      "title": "အသစ်သောအမှုကို ငါပြုမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၄၄:၃b",
+      "title": "သင့်အမျိုးအနွယ်အပေါ် ဝိညာဉ်တော်နှင့် ကောင်းချီးသွန်းလောင်းမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၄၅:၂",
+      "title": "ငါသည် သင့်ရှေ့၌ ကြွ၍ လမ်းကို ဖြောင့်စေမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၄၉:၁၅",
+      "title": "သင့်ကို ငါမမေ့နိုင်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၄၉:၁၆",
+      "title": "ငါ၏လက်ဖဝါးပေါ်၌ သင့်ကို ရေးထိုးထား၏"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၅၄:၂",
+      "title": "သင့်တဲနေရာကို ကျယ်စေလော့"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၅၄:၃",
+      "title": "လက်ယာလက်ဝဲသို့ ပြန့်ပွားမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၅၄:၁၀",
+      "title": "ငါ၏မေတ္တာ မရွေ့လျားရ"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၅၄:၁၃",
+      "title": "သားသမီးအားလုံးကို ထာဝရဘုရား သွန်သင်မည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၅၄:၁၄",
+      "title": "ဖြောင့်မတ်ခြင်း၌ တည်မြဲမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၅၄:၁၅",
+      "title": "သင့်ကို တိုက်ခိုက်ခြင်းသည် ငါ့ထံမှ မဟုတ်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၅၄:၁၇",
+      "title": "သင့်ကို ဆန့်ကျင်သောလက်နက် မအောင်မြင်ရ"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၅၅:၅",
+      "title": "မသိသောလူမျိုးတို့ကို ခေါ်မည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၅၈:၁၁",
+      "title": "ထာဝရဘုရား အစဉ်လမ်းပြမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၅၈:၁၂",
+      "title": "ပျက်စီးရာဟောင်းတို့ကို ပြန်လည်တည်ဆောက်မည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၆၀:၁",
+      "title": "ထလော့၊ ထွန်းလင်းလော့"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၆၀:၂b",
+      "title": "ထာဝရဘုရား၏ဘုန်းတော် သင့်အပေါ် ထင်ရှားမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၆၀:၃",
+      "title": "လူမျိုးတို့သည် သင့်အလင်းသို့ လာကြမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၆၀:၅",
+      "title": "မြင်၍ တောက်ပဝမ်းမြောက်မည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၆၀:၁၈b",
+      "title": "သင့်မြို့ရိုးကို ကယ်တင်ခြင်း၊ မြို့တံခါးတို့ကို ချီးမွမ်းခြင်းဟု ခေါ်ရမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၆၀:၁၉b",
+      "title": "ထာဝရဘုရားသည် ထာဝရအလင်းဖြစ်မည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၆၀:၂၀",
+      "title": "သင်၏နေသည် မဝင်တော့"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၆၂:၃",
+      "title": "ထာဝရဘုရား၏လက်၌ ဘုန်းကျက်သရေသရဖူ"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၆၅:၂၂",
+      "title": "ဆောက်သောအိမ်၌ ကိုယ်တိုင်နေထိုင်ရမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၆၅:၂၃",
+      "title": "အချည်းနှီး ပင်ပန်းရမည်မဟုတ်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေရှာယ ၆၅:၂၄",
+      "title": "မခေါ်မီ ငါထူးမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ယေရမိ ၁၅:၂၀",
+      "title": "ခိုင်ခံ့သော ကြေးမြို့ရိုးဖြစ်စေမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ယေရမိ ၁၇:၇",
+      "title": "ထာဝရဘုရားကို ကိုးစားသူ ကောင်းချီးခံရ၏"
+    },
+    {
+      "language": "mm",
+      "reference": "ယေရမိ ၂၉:၁၁",
+      "title": "သင့်အဖို့ ငါ၏အကြံအစည်ကို ငါသိ၏"
+    },
+    {
+      "language": "mm",
+      "reference": "ယေရမိ ၃၁:၃",
+      "title": "ထာဝရမေတ္တာနှင့် သင့်ကို ချစ်ပြီ"
+    },
+    {
+      "language": "mm",
+      "reference": "ယေရမိ ၃၂:၄၀",
+      "title": "ထာဝရပဋိညာဉ် ပြုမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ယေရမိ ၃၃:၃",
+      "title": "ငါ့ကို ခေါ်လော့၊ ငါထူးမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "မြည်တမ်းစကား ၃:၂၅",
+      "title": "မျှော်လင့်သောသူတို့အား ထာဝရဘုရား ကောင်းမြတ်တော်မူ၏"
+    },
+    {
+      "language": "mm",
+      "reference": "ယေဇကျေလ ၃၄:၂၆",
+      "title": "ကောင်းချီးမိုး ရွာသွန်းမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "နာဟုံ ၁:၇",
+      "title": "ဒုက္ခကာလ၌ ခိုလှုံရာ"
+    },
+    {
+      "language": "mm",
+      "reference": "ဇေဖနိ ၃:၁၇",
+      "title": "ကယ်တင်တော်မူသော တန်ခိုးရှင် သင်နှင့်အတူရှိ၏"
+    },
+    {
+      "language": "mm",
+      "reference": "ရှင်မဿဲ ၆:၃၃",
+      "title": "နိုင်ငံတော်နှင့် ဖြောင့်မတ်ခြင်းကို ရှေးဦးစွာ ရှာလော့"
+    },
+    {
+      "language": "mm",
+      "reference": "ရှင်မဿဲ ၇:၇",
+      "title": "တောင်းလော့၊ ပေးတော်မူမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ရှင်မဿဲ ၁၁:၂၈",
+      "title": "ပင်ပန်း၍ ဝန်လေးသူတို့ ငါ့ထံလာကြလော့"
+    },
+    {
+      "language": "mm",
+      "reference": "ရှင်မဿဲ ၁၉:၂၆",
+      "title": "ဘုရားသခင်၌ အရာခပ်သိမ်း ဖြစ်နိုင်၏"
+    },
+    {
+      "language": "mm",
+      "reference": "ရှင်မဿဲ ၂၁:၂၂",
+      "title": "ယုံကြည်လျှင် ဆုတောင်းသမျှ ရရှိမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ရှင်မာကု ၁၁:၂၄",
+      "title": "ဆုတောင်းသမျှ ရရှိပြီဟု ယုံကြည်လော့"
+    },
+    {
+      "language": "mm",
+      "reference": "ရှင်လုကာ ၁၁:၉",
+      "title": "တောင်းလော့၊ ပေးတော်မူမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ရှင်လုကာ ၁၂:၇",
+      "title": "သင့်ဆံပင်ပင် ရေတွက်ထား၏"
+    },
+    {
+      "language": "mm",
+      "reference": "ရှင်ယောဟန် ၁:၁၆",
+      "title": "ကျေးဇူးတော်အပေါ် ကျေးဇူးတော်"
+    },
+    {
+      "language": "mm",
+      "reference": "ရှင်ယောဟန် ၁၁:၄၀",
+      "title": "ယုံကြည်လျှင် ဘုရားသခင်၏ဘုန်းကို မြင်မည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ရှင်ယောဟန် ၁၄:၁",
+      "title": "စိတ်နှလုံး မပူပန်စေနှင့်"
+    },
+    {
+      "language": "mm",
+      "reference": "ရှင်ယောဟန် ၁၄:၁၃",
+      "title": "ငါ၏နာမ၌ တောင်းသမျှ ပြုမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "ရှင်ယောဟန် ၁၄:၂၇",
+      "title": "ငြိမ်သက်ခြင်းကို သင်တို့အား ပေးခဲ့၏"
+    },
+    {
+      "language": "mm",
+      "reference": "ရှင်ယောဟန် ၁၅:၇",
+      "title": "ငါ၌ တည်နေကြလော့"
+    },
+    {
+      "language": "mm",
+      "reference": "တမန်တော်ဝတ္ထု ၁၆:၃၁",
+      "title": "သခင်ယေရှုကို ယုံကြည်လော့"
+    },
+    {
+      "language": "mm",
+      "reference": "ရောမ ၈:၂၈",
+      "title": "အရာခပ်သိမ်းသည် ကောင်းကျိုးအတွက် ဖြစ်စေ၏"
+    },
+    {
+      "language": "mm",
+      "reference": "ရောမ ၈:၃၂",
+      "title": "မိမိသားတော်ကိုပင် ပေးတော်မူ၏"
+    },
+    {
+      "language": "mm",
+      "reference": "၁ ကောရိန္သု ၂:၉",
+      "title": "ဘုရားသခင် ပြင်ဆင်ထားသောအရာ"
+    },
+    {
+      "language": "mm",
+      "reference": "၂ ကောရိန္သု ၆:၁၈",
+      "title": "သင်တို့၏အဘ ဖြစ်မည်"
+    },
+    {
+      "language": "mm",
+      "reference": "၂ ကောရိန္သု ၉:၁၀",
+      "title": "မျိုးစေ့နှင့် အစာကို ပေးတော်မူ၏"
+    },
+    {
+      "language": "mm",
+      "reference": "ဧဖက် ၂:၁၀",
+      "title": "ငါတို့သည် ဘုရားသခင်၏ လက်ရာဖြစ်၏"
+    },
+    {
+      "language": "mm",
+      "reference": "ဖိလိပ္ပိ ၄:၆",
+      "title": "အဘယ်အမှုကိုမျှ မစိုးရိမ်နှင့်"
+    },
+    {
+      "language": "mm",
+      "reference": "ဖိလိပ္ပိ ၄:၇",
+      "title": "ဘုရားသခင်၏ ငြိမ်သက်ခြင်း"
+    },
+    {
+      "language": "mm",
+      "reference": "ဖိလိပ္ပိ ၄:၁၉",
+      "title": "လိုအပ်သမျှကို ဘုရားသခင် ဖြည့်ဆည်းပေးမည်"
+    },
+    {
+      "language": "mm",
+      "reference": "၂ သက်သာလောနိတ် ၃:၃",
+      "title": "ထာဝရဘုရားသည် သစ္စာရှိတော်မူ၏"
+    },
+    {
+      "language": "mm",
+      "reference": "ဟေဗြဲ ၁၀:၂၃",
+      "title": "မျှော်လင့်ခြင်းကို မြဲမြံစွာ ကိုင်စွဲကြစို့"
+    },
+    {
+      "language": "mm",
+      "reference": "၁ ပေတရု ၂:၉",
+      "title": "ရွေးကောက်တော်မူသောလူမျိုး"
+    },
+    {
+      "language": "zm",
+      "reference": "Piancilna 12:2",
+      "title": "Minam lianpi ka suaksak ding"
+    },
+    {
+      "language": "zm",
+      "reference": "Piancilna 12:3",
+      "title": "Nang hong thupha piakte thupha ka piak ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Piancilna 15:1b",
+      "title": "Lau kei in, kei pen nangma lum ka hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Piancilna 17:2",
+      "title": "Nang tawh ka thuciam ka phut ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Piancilna 17:6",
+      "title": "Nang hong pung sak mahmah ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Piancilna 17:7",
+      "title": "Tawntung thuciam"
+    },
+    {
+      "language": "zm",
+      "reference": "Piancilna 26:4b",
+      "title": "Minam khempeuh in thupha ngah ding uh hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Piancilna 28:14b",
+      "title": "Leitung innkuan khempeuh in thupha ngah ding uh hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Piancilna 35:11",
+      "title": "Kei pen Vanglian Pasian ka hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Paikhiatna 14:14",
+      "title": "Topa in nang ading hong do sak ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Paikhiatna 23:20",
+      "title": "Nang hong kem dingin vantungmi ka sawl ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Paikhiatna 23:25",
+      "title": "Topa na Pasian bia in"
+    },
+    {
+      "language": "zm",
+      "reference": "Paikhiatna 33:19a",
+      "title": "Ka hoihna nang hong lak ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Siampilaibu 20:24a",
+      "title": "Tua gam na luah ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Siampilaibu 26:9",
+      "title": "Nang hong hehpih in hong pung sak ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Siampilaibu 26:10",
+      "title": "Anlak lui na ne lai ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Siampilaibu 26:12",
+      "title": "Note lakah ka pai ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Thuhilhkikna 7:6",
+      "title": "Topa a siangtho mite"
+    },
+    {
+      "language": "zm",
+      "reference": "Thuhilhkikna 7:13",
+      "title": "Hong it in thupha hong pia a, hong pung sak ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Thuhilhkikna 7:14",
+      "title": "Mi nam dangte sangin thupha ngah zaw ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Thuhilhkikna 7:15",
+      "title": "Natna khempeuh pan hong hon ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Thuhilhkikna 8:9",
+      "title": "Gam haupi"
+    },
+    {
+      "language": "zm",
+      "reference": "Thuhilhkikna 15:6",
+      "title": "A thuciam bangin thupha hong pia ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Thuhilhkikna 28:3",
+      "title": "Khuapi le lo ah thupha na ngah ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Thuhilhkikna 28:4",
+      "title": "Na suan le khak thupha ngah ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Thuhilhkikna 28:5",
+      "title": "Na kawm le na an bawlna thupha ngah ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Thuhilhkikna 28:6",
+      "title": "Na lut ciang le na pawt ciangin thupha ngah ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Thuhilhkikna 28:7",
+      "title": "Na galte na zo ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Thuhilhkikna 28:8",
+      "title": "Na an inn le na nasep tungah thupha om ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Thuhilhkikna 28:10",
+      "title": "Nang pen Topa mi na hihna mi khempeuh in mu ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Thuhilhkikna 28:11",
+      "title": "Topa in hong hau sak mahmah ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Thuhilhkikna 31:6",
+      "title": "Thahat inla hangsan in"
+    },
+    {
+      "language": "zm",
+      "reference": "Thuhilhkikna 31:8",
+      "title": "Topa nangma mai ah pai ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Thuhilhkikna 33:27",
+      "title": "Tawntung Pasian pen na bukna hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Joshua 1:5",
+      "title": "Kuamah in nang hong do zo lo ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Joshua 1:9",
+      "title": "Thahat inla hangsan in"
+    },
+    {
+      "language": "zm",
+      "reference": "Joshua 23:5",
+      "title": "Topa in na galte hawlkhia ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "1-Khang 16:34",
+      "title": "Topa tungah lungdamna ko un"
+    },
+    {
+      "language": "zm",
+      "reference": "1-Khang 17:8",
+      "title": "Na pai peuhmah ah nang tawh ka om hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Job 8:7",
+      "title": "Na tawpna lian semsem ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Job 11:16",
+      "title": "Na gimna na mangngilh ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Job 11:17",
+      "title": "Na nuntakna sunlai sangin taang zaw ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Job 11:18",
+      "title": "Lametna om ahih manin muanhuai takin om ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Job 11:19",
+      "title": "Lau lo in na lum ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Late 2:8",
+      "title": "Minamte na gamhluah dingin ka pia ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Late 20:4",
+      "title": "Na lunggulhna hong tangtung sak ta hen"
+    },
+    {
+      "language": "zm",
+      "reference": "Late 27:14",
+      "title": "Topa ngak in"
+    },
+    {
+      "language": "zm",
+      "reference": "Late 29:11",
+      "title": "Topa in a mite thahatna pia hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Late 32:8",
+      "title": "Na pai ding lampi hong hilh ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Late 34:7",
+      "title": "Topa vantungmi in Amah a kihtate kimkot hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Late 34:10",
+      "title": "Topa a zongte in a hoih nate tasam lo ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Late 37:4",
+      "title": "Topa sungah nuam sa in"
+    },
+    {
+      "language": "zm",
+      "reference": "Late 37:6",
+      "title": "Na dikna zingsang khuavak bangin taang sak ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Late 37:18",
+      "title": "Topa in mawhna bei mite kem hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Late 37:34a",
+      "title": "Topa muang inla a lampi zui in"
+    },
+    {
+      "language": "zm",
+      "reference": "Late 55:22",
+      "title": "Na vangik Topa tungah nga in"
+    },
+    {
+      "language": "zm",
+      "reference": "Late 81:16",
+      "title": "Anlum a hoih pen tawh hong vak ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Late 89:22",
+      "title": "Galpa in amah zo lo ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Late 89:23",
+      "title": "A galte ka susia ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Late 89:24",
+      "title": "Ka cihtak itna amah tawh om ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Late 89:28",
+      "title": "Ka itna tawntung kip ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Late 91:4",
+      "title": "A kha nuai ah bukna"
+    },
+    {
+      "language": "zm",
+      "reference": "Late 91:11",
+      "title": "Vantungmite in hong kem ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Late 91:16",
+      "title": "Nuntak saupi tawh lungkim sak ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Late 103:5",
+      "title": "A hoih nate tawh lungkim sak hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Late 115:14",
+      "title": "Nang le na tate Topa in hong pung sak ta hen"
+    },
+    {
+      "language": "zm",
+      "reference": "Late 115:15",
+      "title": "Piangsakpa kiang pan thupha"
+    },
+    {
+      "language": "zm",
+      "reference": "Late 121:5",
+      "title": "Topa in nang hong kem hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Late 121:6",
+      "title": "Sun le zan in hong susia lo ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Late 121:7",
+      "title": "Siatna khempeuh pan hong kem ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Late 121:8",
+      "title": "Na lutna le na pawtna hong kem ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Late 126:3",
+      "title": "Topa in eite ading na lianpi sem hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Late 128:2",
+      "title": "Na nasep gah na ne ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Late 128:5",
+      "title": "Zion pan Topa in thupha hong pia ta hen"
+    },
+    {
+      "language": "zm",
+      "reference": "Late 145:9",
+      "title": "Topa in mi khempeuh tungah hoih hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Paunak 3:23",
+      "title": "Lau lo in na lampi ah na pai ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Paunak 3:26",
+      "title": "Topa nangma lamah om ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Paunak 8:17",
+      "title": "Kei hong itte ka it hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Paunak 8:19",
+      "title": "Ka gah pen kham siang sangin hoih zaw hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Paunak 8:21",
+      "title": "Gamhluah haupi ka pia ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Paunak 9:11",
+      "title": "Pilna hangin na nuntak ni tam ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 30:21",
+      "title": "Hih pen na pai ding lampi hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 40:31",
+      "title": "Thahatna thak ngah ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 41:10",
+      "title": "Lau kei in, nang tawh ka om hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 41:11",
+      "title": "Na galte maizum ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 41:12",
+      "title": "Na galte zong taleh mu lo ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 41:13",
+      "title": "Na khut hong len hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 41:15",
+      "title": "A thak buhcilna-in kong bawl ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 42:6",
+      "title": "Dikna tawh nang hong sam hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 43:2",
+      "title": "Tui na kantan ciangin nang tawh ka om ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 43:19",
+      "title": "Na thak khat ka sem ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 44:3",
+      "title": "A dangtak lei tungah tui ka sung ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 45:2",
+      "title": "Nangma mai ah pai in mualte ka phiat ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 49:15",
+      "title": "Nang ka hong mangngilh kei ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 49:16",
+      "title": "Ka khut sungah nang hong gelh khin hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 54:2",
+      "title": "Na puanbuk mun zaizaw sak in"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 54:3",
+      "title": "Taklam le veilam ah na zaizel ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 54:10",
+      "title": "Ka itna kihekhia lo ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 54:13",
+      "title": "Na tate khempeuh Topa in hilh ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 54:14",
+      "title": "Dikna sungah kip ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 54:15",
+      "title": "Nang hong dohna pen kei kiang pan hi lo hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 54:17",
+      "title": "Nang a hong do namsau peuhmah zo lo ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 55:5",
+      "title": "Na theih lo minamte na sam ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 58:11b",
+      "title": "A cidam a thahatin kong om sak ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 58:12",
+      "title": "Tanglai a kisia munte lampha kik ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 60:1",
+      "title": "Tho inla taang in"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 60:2",
+      "title": "Khuamial in leitung tuam hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 60:3",
+      "title": "Minamte na khuavak ah hong pai ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 60:5",
+      "title": "Na mu ding a, na taang ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 60:18",
+      "title": "Siatmaina leh suksiatna om nawn lo ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 60:19b",
+      "title": "Topa pen na tawntung khuavak hi ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 62:3",
+      "title": "Topa khut sungah minthanna lukhu"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 65:22b",
+      "title": "Amau khut tawh a sepsa nate lungdamin ne suak ding uh hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 65:23",
+      "title": "A mawkna in sem lo ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Isaiah 65:24",
+      "title": "A sap ma un ka dawng ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Jeremiah 17:7",
+      "title": "Topa a muangpa thupha ngah hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Jeremiah 29:11",
+      "title": "Nang ading ka ngiimna ka thei hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Jeremiah 32:40",
+      "title": "Tawntung thuciam ka bawl ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Kahla 3:25",
+      "title": "Topa in Amah a lam-en mite tungah hoih hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Ezekiel 34:26",
+      "title": "Thupha guah hong zu ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Nahum 1:7",
+      "title": "Haksat hun a bukna"
+    },
+    {
+      "language": "zm",
+      "reference": "Zefaniah 3:17",
+      "title": "A honkhia thei Vanglianpa nang tawh om hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Matthai 6:33",
+      "title": "A gam le a dikna masain zong un"
+    },
+    {
+      "language": "zm",
+      "reference": "Matthai 7:7",
+      "title": "Ngen un, kipia ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Matthai 19:26",
+      "title": "Pasian ading na khempeuh piang thei hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Matthai 21:22",
+      "title": "Na up uh leh na nget khempeuh ngah ding uh hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Luke 12:7",
+      "title": "Na sam zong kisim khin hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Johan 1:16",
+      "title": "Hehpihna tungah hehpihna"
+    },
+    {
+      "language": "zm",
+      "reference": "Johan 11:40",
+      "title": "Na up leh Pasian minthanna"
+    },
+    {
+      "language": "zm",
+      "reference": "Johan 14:1",
+      "title": "Na lungtang buai kei hen"
+    },
+    {
+      "language": "zm",
+      "reference": "Johan 14:27",
+      "title": "Lungnopna note kiangah ka pia hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Johan 15:7",
+      "title": "Kei sungah omden un"
+    },
+    {
+      "language": "zm",
+      "reference": "Sawltak 16:31",
+      "title": "Topa Zeisu um in"
+    },
+    {
+      "language": "zm",
+      "reference": "Rom 8:28",
+      "title": "Na khempeuh hoihna dingin nasem khawm hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Rom 8:32",
+      "title": "A Tapa nangawn hong pia hi"
+    },
+    {
+      "language": "zm",
+      "reference": "2-Korin 6:18",
+      "title": "Note Pa ka hi ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "2-Korin 9:10",
+      "title": "Khaici le an hong pia hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Efesa 2:10",
+      "title": "Eite pen Pasian khut nasep i hi hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Filippi 4:6",
+      "title": "Bangmah lungkham kei un"
+    },
+    {
+      "language": "zm",
+      "reference": "Filippi 4:7",
+      "title": "Pasian lungnopna"
+    },
+    {
+      "language": "zm",
+      "reference": "Filippi 4:19",
+      "title": "Pasian in na kisap khempeuh hong pia ding hi"
+    },
+    {
+      "language": "zm",
+      "reference": "2-Thesalon 3:3",
+      "title": "Topa pen a cihtakpa hi"
+    },
+    {
+      "language": "zm",
+      "reference": "Hebru 10:23",
+      "title": "I lametna kip takin len ni"
+    },
+    {
+      "language": "zm",
+      "reference": "1-Pet 2:9",
+      "title": "A teelmi minam"
+    }
+  ],
+  "notes": [
+    "Each document is independent. Exact suffixes and ranges are preserved; no cross-language excerpt matching is performed.",
+    "Verse text and translation labels are supplied by the documents and have not been independently verified.",
+    "Import highlights preserve the short editorial Emphasis/title column verbatim, including titles that do not quote the verse.",
+    "Missing Zomi text is excluded, never translated or used as scripture."
+  ]
+}

@@ -6,7 +6,7 @@ import {
   type ReactNode,
 } from "react";
 import type { User } from "@supabase/supabase-js";
-import { supabase, type Language } from "./lib";
+import { supabase, normalizeLanguage, storedLanguage, type Language } from "./lib";
 type Profile = {
   first_name: string;
   last_name: string;
@@ -33,7 +33,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [loading, setLoading] = useState(true),
     [profile, setProfile] = useState<Profile | null>(null),
     [language, updateLanguage] = useState<Language>(
-      (localStorage.getItem("fgaim-language") as Language) || "en",
+      normalizeLanguage(localStorage.getItem("fgaim-language")) || "en",
     );
   async function load(id: string, signal?: AbortSignal) {
     const { data, error } = await supabase!
@@ -43,8 +43,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .abortSignal(signal ?? new AbortController().signal)
       .single();
     if (!error && data && !signal?.aborted) {
-      setProfile(data);
-      updateLanguage(data.preferred_language);
+      const preferred = normalizeLanguage(data.preferred_language) || "en";
+      setProfile({ ...data, preferred_language: preferred });
+      updateLanguage(preferred);
     }
   }
   useEffect(() => {
@@ -93,7 +94,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (user && supabase) {
       const { error } = await supabase
         .from("profiles")
-        .update({ preferred_language: l })
+        .update({ preferred_language: storedLanguage(l) })
         .eq("id", user.id);
       if (error) throw error;
     }

@@ -1,18 +1,10 @@
 [
   {
-    "id": "PSA-023-001",
-    "reference": "Psalm 23:1",
-    "en_text": "",
-    "en_highlight": "",
-    "en_source": "",
-    "en_reference": "",
-    "zom_text": "",
-    "zom_highlight": "",
-    "zom_source": "",
-    "zom_reference": "",
-    "my_text": "",
-    "my_highlight": "",
-    "my_source": "",
-    "my_reference": ""
+    "id": "EN-GEN-012-002",
+    "language": "en",
+    "reference": "Genesis 12:2",
+    "text": "",
+    "highlight": "",
+    "source": ""
   }
 ]

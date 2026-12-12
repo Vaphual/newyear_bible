@@ -1,3 +1,5 @@
+> Superseded by the independent catalogs. See [catalog-review.md](catalog-review.md).
+
 # English conversion review
 
 Converted 157 selections from Eng.docx. Verse text, headlines and version labels are preserved verbatim. Source document categories and row numbers are not import columns. IDs follow the template book/chapter/verse pattern; verse suffixes and ranges are retained.
