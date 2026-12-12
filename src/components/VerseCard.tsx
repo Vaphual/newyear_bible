@@ -38,8 +38,12 @@ export const BibleVerseCard = forwardRef<
         {t ? (
           <div className="verse-content">
             <span className="verse-intro">A promise to carry with you</span>
-            <div className="promise">{t.highlighted_phrase}</div>
-            <p className="scripture">“{t.full_text}”</p>
+            <div className="headline-section">
+              <div className="promise">{t.highlighted_phrase}</div>
+            </div>
+            <div className="scripture-section">
+              <p className="scripture">“{t.full_text}”</p>
+            </div>
             <span className="reference">
               {t.reference || assignment.reference_snapshot}
             </span>

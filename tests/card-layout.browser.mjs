@@ -40,6 +40,11 @@ try {
             const bounds = node.getBoundingClientRect();
             if (bounds.top < inner.top || bounds.bottom > inner.bottom || bounds.left < inner.left-1 || bounds.right > inner.right+1 || node.scrollWidth > node.clientWidth+1) throw Error(`Clipped ${record.id} ${language} ${selector}`);
           }
+          const headlineBounds = card.querySelector('.headline-section').getBoundingClientRect();
+          const verseBounds = card.querySelector('.scripture-section').getBoundingClientRect();
+          const title = card.querySelector('.promise').getBoundingClientRect();
+          const verse = card.querySelector('.scripture').getBoundingClientRect();
+          if (verseBounds.top - headlineBounds.bottom < 11.9 || title.bottom > headlineBounds.bottom - 5 || verse.top < verseBounds.top + 5 || verse.bottom > verseBounds.bottom - 5) throw Error(`Overlapping or clipped text ${record.id} ${language}`);
           fonts.add(getComputedStyle(card.querySelector('.scripture')).fontSize);
         }
       }

@@ -30,7 +30,7 @@ try {
           void card.offsetHeight;
           await document.fonts.ready;
           const before = card.getBoundingClientRect().toJSON();
-          const portrait = await preparePortraitCard(card);
+          const portrait = await preparePortraitCard(card).catch(error => {throw Error(record.id + ' ' + language + ': ' + error.message)});
           try {
             const rect = portrait.getBoundingClientRect();
             if (rect.width !== 360 || rect.height !== 640) throw Error('Incorrect dimensions: ' + record.id);
@@ -42,6 +42,11 @@ try {
                 throw Error(`Clipped ${record.id} ${language} ${selector}`);
             }
             if (!portrait.querySelector('.scripture').textContent.includes(record[language + '_text'])) throw Error('Lost verse text');
+            const headlineBounds = portrait.querySelector('.headline-section').getBoundingClientRect();
+            const verseBounds = portrait.querySelector('.scripture-section').getBoundingClientRect();
+            const title = portrait.querySelector('.promise').getBoundingClientRect();
+            const verse = portrait.querySelector('.scripture').getBoundingClientRect();
+            if (verseBounds.top - headlineBounds.bottom < 11.9 || title.bottom > headlineBounds.bottom - 5 || verse.top < verseBounds.top + 5 || verse.bottom > verseBounds.bottom - 5) throw Error(`Overlapping or clipped text ${record.id} ${language}`);
             minFont[language] = Math.min(minFont[language], parseFloat(getComputedStyle(portrait.querySelector('.scripture')).fontSize));
           } finally { portrait.remove(); }
           if (JSON.stringify(before) !== JSON.stringify(card.getBoundingClientRect().toJSON())) throw Error('Changed onscreen card');
@@ -49,8 +54,10 @@ try {
         }
       }
       const images = [];
-      for (const language of ['en', 'zom', 'my']) {
-        const record = longest[language];
+      longest['zom-example'] = records.find(record => record.id === 'GEN-028-014');
+      for (const sample of ['en', 'zom', 'my', 'zom-example']) {
+        const language = sample === 'zom-example' ? 'zom' : sample;
+        const record = longest[sample];
         card.classList.toggle('myanmar', language === 'my');
         card.lang = language;
         card.querySelector('.promise').textContent = record[language + '_highlight'];
@@ -74,7 +81,7 @@ try {
         const bytes = new Uint8Array(await file.arrayBuffer());
         let binary = '';
         for (const byte of bytes) binary += String.fromCharCode(byte);
-        images.push({ language, id: record.id, base64: btoa(binary), size: file.size });
+        images.push({ language: sample, id: record.id, base64: btoa(binary), size: file.size });
       }
       if (document.querySelector('.export-portrait')) throw Error('Export clone was not cleaned up');
       return { count: records.length * 3, minFont, images };
