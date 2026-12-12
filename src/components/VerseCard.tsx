@@ -1,14 +1,33 @@
-import { forwardRef } from "react";
+import { forwardRef, useImperativeHandle, useLayoutEffect, useRef } from "react";
 import type { Assignment, Language } from "../lib";
+import { fitVerseCard } from "../fitVerseCard";
 export const BibleVerseCard = forwardRef<
   HTMLDivElement,
   { assignment: Assignment; language: Language; preview?: boolean }
 >(({ assignment, language, preview }, ref) => {
   const t = assignment.translations_snapshot[language];
+  const card = useRef<HTMLDivElement>(null);
+  useImperativeHandle(ref, () => card.current!, []);
+  useLayoutEffect(() => {
+    const element = card.current;
+    if (!element || !t) return;
+    let live = true;
+    const fit = () => { if (live) fitVerseCard(element); };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(element);
+    void document.fonts.ready.then(fit);
+    document.fonts.addEventListener("loadingdone", fit);
+    return () => {
+      live = false;
+      observer.disconnect();
+      document.fonts.removeEventListener("loadingdone", fit);
+    };
+  }, [t, language]);
   return (
     <div
-      ref={ref}
-      className={`verse-card ${language === "my" ? "myanmar" : ""}`}
+      ref={card}
+      className={`verse-card portrait-card ${language === "my" ? "myanmar" : ""}`}
       lang={language === "my" ? "my" : language === "zom" ? "zom" : "en"}
     >
       <div className="card-inner">
